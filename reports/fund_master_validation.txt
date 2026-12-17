@@ -1,0 +1,80 @@
+
+=================================================================
+BLUESTOCK FUND MASTER ANALYSIS
+=================================================================
+
+Total fund records: 40
+
+FUND HOUSES (10):
+ - Aditya Birla Sun Life MF
+ - Axis Mutual Fund
+ - DSP Mutual Fund
+ - HDFC Mutual Fund
+ - ICICI Prudential MF
+ - Kotak Mahindra MF
+ - Mirae Asset MF
+ - Nippon India MF
+ - SBI Mutual Fund
+ - UTI Mutual Fund
+
+CATEGORIES (2):
+ - Debt
+ - Equity
+
+SUB-CATEGORIES (12):
+ - ELSS
+ - Flexi Cap
+ - Gilt
+ - Index
+ - Index/ETF
+ - Large & Mid Cap
+ - Large Cap
+ - Liquid
+ - Mid Cap
+ - Short Duration
+ - Small Cap
+ - Value
+
+RISK CATEGORIES (5):
+ - High
+ - Low
+ - Moderate
+ - Moderately High
+ - Very High
+
+=================================================================
+AMFI CODE VALIDATION
+=================================================================
+Unique fund master codes: 40
+Unique NAV history codes: 40
+Codes missing from NAV history: 0
+Unmapped NAV codes: 0
+
+SELECTED SIX FUNDS:
+
+HDFC Top 100:
+100016 | HDFC Top 100 Fund - Regular Plan - Growth | Regular
+125497 | HDFC Top 100 Fund - Direct Plan - Growth | Direct
+
+SBI Bluechip:
+119551 | SBI Bluechip Fund - Regular Plan - Growth | Regular
+119552 | SBI Bluechip Fund - Direct Plan - Growth | Direct
+
+ICICI Pru Bluechip:
+120503 | ICICI Pru Bluechip Fund - Regular - Growth | Regular
+120504 | ICICI Pru Bluechip Fund - Direct - Growth | Direct
+
+Nippon India Large Cap:
+118632 | Nippon India Large Cap Fund - Regular - Growth | Regular
+118633 | Nippon India Large Cap Fund - Direct - Growth | Direct
+
+Axis Bluechip:
+119092 | Axis Bluechip Fund - Regular - Growth | Regular
+119093 | Axis Bluechip Fund - Direct - Growth | Direct
+
+Kotak Bluechip:
+120841 | Kotak Bluechip Fund - Regular - Growth | Regular
+
+=================================================================
+VALIDATION COMPLETED
+=================================================================

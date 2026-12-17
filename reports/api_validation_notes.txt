@@ -1,0 +1,37 @@
+﻿BLUESTOCK MUTUAL FUND PROJECT
+API VALIDATION NOTES
+Date: 17 December 2026
+
+The six scheme codes supplied in the capstone brief were
+tested against the mfapi.in API.
+
+Observed responses:
+
+1. HDFC Top 100, code 125497:
+   API returned SBI Small Cap Fund - Direct Growth.
+
+2. SBI Bluechip, code 119551:
+   API returned Aditya Birla Sun Life Banking & PSU Debt Fund.
+
+3. ICICI Bluechip, code 120503:
+   API returned Axis ELSS Tax Saver Fund.
+   One invalid NAV record was found:
+   07-04-2013, NAV 0.00000.
+
+4. Nippon Large Cap, code 118632:
+   API returned Nippon India Large Cap - Direct Growth.
+   Original master expects Regular Growth.
+
+5. Axis Bluechip, code 119092:
+   API returned HDFC Money Market Fund.
+
+6. Kotak Bluechip, code 120841:
+   API returned Quant Mid Cap Fund.
+
+Conclusion:
+The API downloads have not been accepted as verified
+fund data. They have been moved into data/quarantine.
+
+Original supplied datasets remain unchanged.
+
+Further scheme-code verification is required.
