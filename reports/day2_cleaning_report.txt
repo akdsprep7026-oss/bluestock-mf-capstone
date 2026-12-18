@@ -1,0 +1,26 @@
+BLUESTOCK DAY 2 - DATA CLEANING REPORT
+=======================================================
+
+Original source files were not modified.
+Date formats: daily dates = YYYY-MM-DD; monthly dates = YYYY-MM.
+Missing SIP YoY growth values were retained as NULL.
+NAV missing calendar dates were forward-filled and flagged.
+
+01_fund_master.csv: source rows=40, cleaned rows=40, exact duplicates removed=0
+02_nav_history.csv: source rows=46000, cleaned rows=64320, exact duplicates removed=0
+03_aum_by_fund_house.csv: source rows=90, cleaned rows=90, exact duplicates removed=0
+04_monthly_sip_inflows.csv: source rows=48, cleaned rows=48, exact duplicates removed=0
+05_category_inflows.csv: source rows=144, cleaned rows=144, exact duplicates removed=0
+06_industry_folio_count.csv: source rows=21, cleaned rows=21, exact duplicates removed=0
+07_scheme_performance.csv: source rows=40, cleaned rows=40, exact duplicates removed=0
+08_investor_transactions.csv: source rows=32778, cleaned rows=32778, exact duplicates removed=0
+09_portfolio_holdings.csv: source rows=322, cleaned rows=322, exact duplicates removed=0
+10_benchmark_indices.csv: source rows=8050, cleaned rows=8050, exact duplicates removed=0
+
+NAV rows after calendar expansion: 64320
+NAV forward-filled rows: 18320
+Transaction rows retained: 32778
+Performance rows with anomaly flags: 0
+Missing SIP YoY growth values retained: 12
+
+Cleaning completed successfully.

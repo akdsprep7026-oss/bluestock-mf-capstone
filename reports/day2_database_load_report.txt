@@ -1,0 +1,20 @@
+BLUESTOCK DAY 2 - DATABASE LOAD REPORT
+=======================================================
+Database: Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\bluestock_mf.db
+
+dim_fund: expected=40, actual=40 [PASS]
+dim_date: expected=1608, actual=1608 [PASS]
+fact_nav: expected=64320, actual=64320 [PASS]
+fact_transactions: expected=32778, actual=32778 [PASS]
+fact_performance: expected=40, actual=40 [PASS]
+fact_aum: expected=90, actual=90 [PASS]
+aux_monthly_sip_inflows: expected=48, actual=48 [PASS]
+aux_category_inflows: expected=144, actual=144 [PASS]
+aux_industry_folio_count: expected=21, actual=21 [PASS]
+aux_portfolio_holdings: expected=322, actual=322 [PASS]
+aux_benchmark_indices: expected=8050, actual=8050 [PASS]
+
+Tables created: 11
+Foreign key errors: 0
+Row count verification: PASS
+Foreign key verification: PASS

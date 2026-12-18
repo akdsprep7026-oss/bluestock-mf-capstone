@@ -1,0 +1,83 @@
+BLUESTOCK DAY 2 - SQL QUERY TEST REPORT
+=======================================================
+Queries found: 10
+
+QUERY 1: PASS
+Returned rows: 5
+Columns: scheme_name, fund_house, aum_crore
+Preview:
+('Mirae Asset Emerging Bluechip Fund - Regular - Growth', 'Mirae Asset MF', 49046.0)
+('Kotak Emerging Equity Fund - Regular - Growth', 'Kotak Mahindra MF', 47469.0)
+('Nippon India Small Cap Fund - Regular - Growth', 'Nippon India MF', 43630.0)
+
+QUERY 2: PASS
+Returned rows: 2120
+Columns: scheme_name, year, month, average_monthly_nav
+Preview:
+('ABSL Frontline Equity Fund - Regular - Growth', 2022, 1, 310.2721952380952)
+('ABSL Frontline Equity Fund - Regular - Growth', 2022, 2, 311.16718000000003)
+('ABSL Frontline Equity Fund - Regular - Growth', 2022, 3, 305.8102913043478)
+
+QUERY 3: PASS
+Returned rows: 48
+Columns: month, sip_inflow_crore, yoy_growth_pct
+Preview:
+('2022-01', 11517.0, None)
+('2022-02', 11438.0, None)
+('2022-03', 12328.0, None)
+
+QUERY 4: PASS
+Returned rows: 12
+Columns: state, transaction_count, total_amount_inr
+Preview:
+('Punjab', 2965, 315780459.0)
+('Tamil Nadu', 2806, 315177237.0)
+('Madhya Pradesh', 2931, 308312493.0)
+
+QUERY 5: PASS
+Returned rows: 14
+Columns: scheme_name, fund_house, expense_ratio_pct
+Preview:
+('Nippon India Gilt Securities Fund - Regular - Growth', 'Nippon India MF', 0.55)
+('HDFC Short Term Debt Fund - Regular - Growth', 'HDFC Mutual Fund', 0.56)
+('Kotak Liquid Fund - Regular - Growth', 'Kotak Mahindra MF', 0.6)
+
+QUERY 6: PASS
+Returned rows: 5
+Columns: scheme_name, fund_house, return_3yr_pct
+Preview:
+('SBI Small Cap Fund - Regular Plan - Growth', 'SBI Mutual Fund', 23.39)
+('SBI Small Cap Fund - Direct Plan - Growth', 'SBI Mutual Fund', 23.14)
+('ABSL Small Cap Fund - Regular - Growth', 'Aditya Birla Sun Life MF', 22.38)
+
+QUERY 7: PASS
+Returned rows: 3
+Columns: transaction_type, transaction_count, total_amount_inr, average_amount_inr
+Preview:
+('Lumpsum', 8095, 2059821448.0, 254456.01581222977)
+('Redemption', 4967, 1244525491.0, 250558.7861888464)
+('SIP', 19716, 217233491.0, 11018.13202475147)
+
+QUERY 8: PASS
+Returned rows: 17
+Columns: year, month, transaction_count, monthly_amount_inr
+Preview:
+(2024, 1, 1949, 217648305.0)
+(2024, 2, 1861, 193889416.0)
+(2024, 3, 1974, 213453498.0)
+
+QUERY 9: PASS
+Returned rows: 10
+Columns: fund_house, aum_crore, num_schemes
+Preview:
+('SBI Mutual Fund', 1250000.0, 186)
+('ICICI Prudential MF', 1074000.0, 216)
+('HDFC Mutual Fund', 930000.0, 195)
+
+QUERY 10: PASS
+Returned rows: 10
+Columns: stock_symbol, stock_name, sector, average_weight_pct, total_market_value_cr
+Preview:
+('TITAN', 'Titan Company Ltd', 'Consumer Goods', 14.178888888888888, 9859.7)
+('SBIN', 'State Bank of India', 'Banking', 12.5975, 7270.150000000001)
+('AXISBANK', 'Axis Bank Ltd', 'Banking', 12.5625, 16325.94)
