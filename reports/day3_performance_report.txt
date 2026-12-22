@@ -1,0 +1,28 @@
+BLUESTOCK DAY 3 - PERFORMANCE ANALYTICS REPORT
+============================================================
+Funds analysed: 40
+Observed NAV rows: 46000
+Valid daily returns: 45960
+Daily returns above 15% absolute: 0
+Available 1-year CAGR: 40
+Available 3-year CAGR: 40
+Available 5-year CAGR: 0
+Alpha/Beta records: 40
+Scorecard records: 40
+Highest fund score: 85.90
+Lowest fund score: 11.47
+
+TOP FIVE FUNDS
+ overall_rank                                        scheme_name  fund_score
+            1      Mirae Asset Large Cap Fund - Regular - Growth       85.90
+            2           ICICI Pru Midcap Fund - Regular - Growth       81.79
+            3             Kotak Flexicap Fund - Regular - Growth       81.54
+            4 HDFC Mid-Cap Opportunities Fund - Regular - Growth       80.26
+            5          ICICI Pru Bluechip Fund - Direct - Growth       79.49
+
+Five-year CAGR unavailable: insufficient historical NAV coverage.
+Reported five-year return retained separately from the source.
+Forward-filled NAV records excluded from return calculations.
+Risk-free annual rate: 6.5%, as specified in assignment.
+
+All final validation checks: PASS
