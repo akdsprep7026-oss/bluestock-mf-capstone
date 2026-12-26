@@ -1,0 +1,8 @@
+Advanced_Analytics.ipynb
+Advanced checks PASS | 40 VaR/CVaR rows | 34 equity HHIs | 1362 SIP-eligible investors
+
+1. SBI Small Cap Fund - Direct Plan - Growth (119599) has the largest daily 95% historical VaR loss estimate (2.69%); ABSL Small Cap Fund - Regular - Growth has the largest CVaR loss estimate (3.25%) (Chart 01).
+2. At 29 May 2026, ICICI Pru Midcap Fund - Regular - Growth has the highest rolling 90-trading-day zero-rate Sharpe (2.56) among the five selected funds (rolling Sharpe chart).
+3. The 2024 first-observed-transaction cohort has the largest recorded gross investment, INR 225.81 crore; different cohort follow-up lengths prevent a fair per-year comparison (Chart 03).
+4. Among 1,362 classifiable investors with 6+ SIP transactions, 2.06% have average gaps of 35 days or less; 1,334 exceed the threshold (Chart 04).
+5. Axis Bluechip Fund - Regular - Growth (119092) has the highest sector HHI among 34 equity schemes, 0.297 (2968 points) (Chart 05).

@@ -1,0 +1,13 @@
+EDA_Analysis.ipynb
+EDA checks PASS | 17 PNG charts | 10 findings
+
+1. The supplied NIFTY50 gained 16.13% in 2023 and recorded a -24.47% within-2024 drawdown (13 Mar–31 Oct 2024); individual NAV patterns differ (Charts 01–02).
+2. SBI leads the 2025 AUM snapshot at INR 12.50 lakh crore, versus 6.30 in the latest 2022 snapshot (Chart 03).
+3. SIP inflow peaks at INR 31,002 crore in December 2025, the highest in the supplied 48 months (Chart 04).
+4. Liquid has the largest cumulative net inflow in the supplied category period, INR 451,275 crore (Charts 06–07).
+5. The 26-35 age band is largest among 5,000 unique investors (40.7%); 56+ has the highest median SIP ticket (Charts 08–09, 11).
+6. Male accounts for 66.7% of unique investors in the dataset (Chart 10).
+7. Madhya Pradesh has the largest total observed SIP amount, INR 2.07 crore; T30 represents 66.7% of unique investors (Charts 12–13).
+8. Observed industry folios rise from 13.26 to 26.12 crore, an increase of 97.0% (Chart 14).
+9. The largest off-diagonal correlation among the selected ten schemes is 0.038 for AMFI codes 120843 and 119094; correlation does not imply causation (Chart 15).
+10. Banking is the largest average sector allocation at 19.18% across the 34 equity schemes with holdings (Chart 16).
