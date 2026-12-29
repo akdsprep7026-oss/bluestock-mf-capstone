@@ -1,0 +1,81 @@
+table FactSIP
+	lineageTag: db34a9ba-5e94-42ef-86f0-b7cd5317db94
+
+	measure 'SIP Inflow' = SUM(FactSIP[sip_inflow_crore])
+		formatString: #,##0
+		lineageTag: fc0f7dbc-2f71-41c2-9141-a0d4115d56a6
+
+	measure 'Latest SIP Inflow' = CALCULATE([SIP Inflow], FactSIP[date] = MAX(FactSIP[date]))
+		formatString: #,##0
+		lineageTag: c62b8297-c5c8-4df8-b155-489a6566cc2f
+
+	measure 'Nifty 50 Close' = AVERAGE(FactSIP[nifty50_month_end])
+		formatString: #,##0.00
+		lineageTag: 284a50ad-603f-4e5e-9c52-19dd62e4ffd9
+
+	column month
+		dataType: string
+		lineageTag: 0da88328-4dc3-4e00-8e5d-072e68d4d175
+		summarizeBy: none
+		sourceColumn: month
+
+	column sip_inflow_crore
+		dataType: int64
+		lineageTag: 78effca4-3b92-408a-a63e-482c96a167c5
+		summarizeBy: none
+		sourceColumn: sip_inflow_crore
+
+	column active_sip_accounts_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: 701d5016-2189-4b3f-8f4c-821a9705cedf
+		summarizeBy: none
+		sourceColumn: active_sip_accounts_crore
+
+	column new_sip_accounts_lakh
+		dataType: double
+		formatString: 0.00
+		lineageTag: ae898602-11db-4209-a873-969a6926ffe8
+		summarizeBy: none
+		sourceColumn: new_sip_accounts_lakh
+
+	column sip_aum_lakh_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: 40c4fa90-d697-4395-b02d-73e22a135131
+		summarizeBy: none
+		sourceColumn: sip_aum_lakh_crore
+
+	column yoy_growth_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: bc1c9722-c263-42ec-8193-f62a563ceab3
+		summarizeBy: none
+		sourceColumn: yoy_growth_pct
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 7e4007f7-247e-4032-9238-b340a053dae2
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nifty50_month_end
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2baa0cd8-015d-4574-9dcb-51e2a3dfaf49
+		summarizeBy: none
+		sourceColumn: nifty50_month_end
+
+	partition FactSIP = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactSIP.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"month", type text}, {"sip_inflow_crore", Int64.Type}, {"active_sip_accounts_crore", type number}, {"new_sip_accounts_lakh", type number}, {"sip_aum_lakh_crore", type number}, {"yoy_growth_pct", type number}, {"date", type date}, {"nifty50_month_end", type number}}, "en-US")
+				in
+					Typed
+

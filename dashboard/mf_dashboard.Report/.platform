@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "mf_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "54f93a11-64bc-4c78-be57-961ff3b2dd2c"
+  }
+}

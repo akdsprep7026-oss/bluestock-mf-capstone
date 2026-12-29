@@ -1,0 +1,14 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+EVALUATE
+ROW(
+    "Funds", COUNTROWS(DimFund),
+    "NAV Records", COUNTROWS(FactNAV),
+    "Transactions", COUNTROWS(FactTransactions),
+    "Performance Records", COUNTROWS(FactPerformance),
+    "Covered AUM", [Latest Covered AUM],
+    "Covered Schemes", [Latest Covered Schemes],
+    "Latest SIP", [Latest SIP Inflow],
+    "Latest Folios", [Latest Folios],
+    "Unique Investors", [Unique Investors]
+)

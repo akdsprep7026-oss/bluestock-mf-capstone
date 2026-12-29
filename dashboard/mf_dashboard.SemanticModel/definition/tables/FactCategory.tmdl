@@ -1,0 +1,49 @@
+table FactCategory
+	lineageTag: 8706b860-d6eb-4dbe-a8c9-a62af464319c
+
+	measure 'Net Inflow' = SUM(FactCategory[net_inflow_crore])
+		formatString: #,##0
+		lineageTag: 396fbdda-7842-480c-b524-9f30debbd704
+
+	measure 'FY25 Net Inflow' = CALCULATE([Net Inflow], DATESBETWEEN(DimDate[date], DATE(2024,4,1), DATE(2025,3,31)))
+		formatString: #,##0
+		lineageTag: 915dbf7c-0b74-465e-8352-6563a51d5337
+
+	column month
+		dataType: string
+		lineageTag: 14dd01b2-5e01-4a29-8bba-28cdf4a44718
+		summarizeBy: none
+		sourceColumn: month
+
+	column category
+		dataType: string
+		lineageTag: 1b0c3584-fe5d-47fb-84de-2a0d3de03b04
+		summarizeBy: none
+		sourceColumn: category
+
+	column net_inflow_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: bb515181-c77f-4a60-88e2-583e08624d99
+		summarizeBy: none
+		sourceColumn: net_inflow_crore
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: c9010c21-7e95-41e3-b457-3d6794f886e6
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactCategory = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactCategory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"month", type text}, {"category", type text}, {"net_inflow_crore", type number}, {"date", type date}}, "en-US")
+				in
+					Typed
+

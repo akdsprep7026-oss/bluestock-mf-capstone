@@ -1,0 +1,510 @@
+table FactPerformance
+	lineageTag: 9a83da87-98f8-4d8a-8b48-f7aa9545165c
+
+	measure 'Fund Return 3Y' = AVERAGE(FactPerformance[return_3yr_pct])
+		formatString: 0.00
+		lineageTag: 656e0238-97c2-4d12-9a15-d012c463a270
+
+	measure 'Fund Risk' = AVERAGE(FactPerformance[std_dev_ann_pct])
+		formatString: 0.00
+		lineageTag: e04bc5d5-1f43-4e4f-ae34-6ed13b6d491d
+
+	measure 'Fund AUM' = SUM(FactPerformance[aum_crore])
+		formatString: #,##0
+		lineageTag: 2b2a0582-8e6e-483a-81b1-ede12ae4485d
+
+	measure 'Fund Score' = AVERAGE(FactPerformance[calc_fund_score])
+		formatString: 0.00
+		lineageTag: 84f94302-0e0b-471b-99ba-c1e73c340995
+
+	column amfi_code
+		dataType: int64
+		lineageTag: e0a746b9-d890-4ab1-8f35-1d3cbfbc19c1
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+	column scheme_name
+		dataType: string
+		lineageTag: 1969627c-0493-4b90-8fe2-888d7c8a3136
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+	column fund_house
+		dataType: string
+		lineageTag: 7111b31e-8e05-4e6f-98d4-5099718db31e
+		summarizeBy: none
+		sourceColumn: fund_house
+
+	column category
+		dataType: string
+		lineageTag: e2ca6838-32bf-480d-8610-8166c1718e2f
+		summarizeBy: none
+		sourceColumn: category
+
+	column plan
+		dataType: string
+		lineageTag: 1a668b49-28fc-4d2b-a925-cbbf673c59b5
+		summarizeBy: none
+		sourceColumn: plan
+
+	column return_1yr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9e699eb3-fc45-4e8f-a9a5-b1552e8eda60
+		summarizeBy: sum
+		sourceColumn: return_1yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_3yr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2abfb63e-1968-4158-8bf4-6d8010467d3e
+		summarizeBy: sum
+		sourceColumn: return_3yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_5yr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0f3ef485-9eaf-4774-af73-f28d39608bcb
+		summarizeBy: sum
+		sourceColumn: return_5yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark_3yr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 861d1117-f21b-4b31-b033-4a1b9845c140
+		summarizeBy: sum
+		sourceColumn: benchmark_3yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column alpha
+		dataType: double
+		formatString: 0.00
+		lineageTag: 563a70f0-98f1-44ce-8704-1dcd30b0555e
+		summarizeBy: sum
+		sourceColumn: alpha
+
+		annotation SummarizationSetBy = Automatic
+
+	column beta
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2ca9ae98-0fc3-4397-9f0f-f63d9d552603
+		summarizeBy: sum
+		sourceColumn: beta
+
+		annotation SummarizationSetBy = Automatic
+
+	column sharpe_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 805647dc-4454-4720-8fb0-e4e1e65705c2
+		summarizeBy: sum
+		sourceColumn: sharpe_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column sortino_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 95ed90a6-6f9c-406f-a0d3-4068fb53eb55
+		summarizeBy: sum
+		sourceColumn: sortino_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column std_dev_ann_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 275da508-babd-4217-b1a5-79a0eeec847e
+		summarizeBy: sum
+		sourceColumn: std_dev_ann_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_drawdown_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5509259a-5efc-47a3-b488-da2aa3b1a934
+		summarizeBy: sum
+		sourceColumn: max_drawdown_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column aum_crore
+		dataType: int64
+		lineageTag: a8d187ce-4971-4a2d-93fb-e1308666f3d9
+		summarizeBy: sum
+		sourceColumn: aum_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5bc45d7b-51f1-487e-bc07-7dcb1fb9ce4c
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column morningstar_rating
+		dataType: int64
+		lineageTag: 3e5051eb-5c36-4b61-9342-b5b41a2dd767
+		summarizeBy: sum
+		sourceColumn: morningstar_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_grade
+		dataType: string
+		lineageTag: 33f8d108-8ac8-4b36-96e0-430e1304b3d9
+		summarizeBy: none
+		sourceColumn: risk_grade
+
+	column anomaly_flags
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5349327d-228a-43f2-84e1-059e05958e33
+		summarizeBy: sum
+		sourceColumn: anomaly_flags
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_anomaly
+		dataType: int64
+		lineageTag: eb8908f0-bad8-4bd9-ace7-fa648ed82485
+		summarizeBy: sum
+		sourceColumn: has_anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_overall_rank
+		dataType: int64
+		lineageTag: 4890bda2-bcd3-4132-b531-6fd5654eff55
+		summarizeBy: sum
+		sourceColumn: calc_overall_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_scheme_name
+		dataType: string
+		lineageTag: 0b0cf787-b1b3-46da-ac6f-c0b948be6edf
+		summarizeBy: none
+		sourceColumn: calc_scheme_name
+
+	column calc_fund_house
+		dataType: string
+		lineageTag: 324f3e6b-43e2-4cba-9b6e-e931eb85a1fb
+		summarizeBy: none
+		sourceColumn: calc_fund_house
+
+	column calc_category
+		dataType: string
+		lineageTag: 040b7f88-f019-4e62-ad4c-80fb370dc1d0
+		summarizeBy: none
+		sourceColumn: calc_category
+
+	column calc_plan
+		dataType: string
+		lineageTag: 4402cf34-8e9e-4d2e-accb-fb8050ff610a
+		summarizeBy: none
+		sourceColumn: calc_plan
+
+	column calc_expense_ratio_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: e9fb6d05-ccfb-4ef6-bd59-099e981261b3
+		summarizeBy: sum
+		sourceColumn: calc_expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_cagr_1yr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 37d6fa72-2c86-4785-97d2-a29cc91f812b
+		summarizeBy: sum
+		sourceColumn: calc_cagr_1yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_cagr_3yr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: df35d295-3b16-46f7-8416-e5af49ea814b
+		summarizeBy: sum
+		sourceColumn: calc_cagr_3yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_cagr_5yr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: abc36ca0-a19a-4aef-b8be-292904f3c2c1
+		summarizeBy: sum
+		sourceColumn: calc_cagr_5yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_reported_5yr_return_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: ad028655-e159-4ef2-ae17-47abbb9d42bf
+		summarizeBy: sum
+		sourceColumn: calc_reported_5yr_return_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_mean_daily_return_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: a9024d61-9f53-419e-ba75-8cf2e67754d0
+		summarizeBy: sum
+		sourceColumn: calc_mean_daily_return_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_annualised_volatility_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: b6d25175-6212-4687-9b54-189789a35577
+		summarizeBy: sum
+		sourceColumn: calc_annualised_volatility_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_sharpe_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: c67d234a-bd88-44e6-884c-6cfdb59eba59
+		summarizeBy: sum
+		sourceColumn: calc_sharpe_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_sortino_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 16c7d781-a069-475a-860a-0df1ad16b520
+		summarizeBy: sum
+		sourceColumn: calc_sortino_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_negative_return_days
+		dataType: int64
+		lineageTag: 1fbeeadd-eb46-4fc1-bd5b-24537b27476e
+		summarizeBy: sum
+		sourceColumn: calc_negative_return_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_sharpe_rank
+		dataType: int64
+		lineageTag: 265e90e4-433f-4eb7-943f-a037d363b5ca
+		summarizeBy: sum
+		sourceColumn: calc_sharpe_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_sortino_rank
+		dataType: int64
+		lineageTag: 40e77146-063c-4075-a477-3c467810db33
+		summarizeBy: sum
+		sourceColumn: calc_sortino_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_benchmark
+		dataType: string
+		lineageTag: dd00eaa2-d490-4e92-af89-3e5bbeb53c11
+		summarizeBy: none
+		sourceColumn: calc_benchmark
+
+	column calc_alpha_daily
+		dataType: double
+		formatString: 0.00
+		lineageTag: fd011baa-8294-4501-ba81-89a5c87305bb
+		summarizeBy: sum
+		sourceColumn: calc_alpha_daily
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_alpha_annualised_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 84b7ce10-19e9-425b-a66b-7993dd949828
+		summarizeBy: sum
+		sourceColumn: calc_alpha_annualised_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_beta
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0002bdc0-7032-4be9-a6d6-84a1fe3e4c60
+		summarizeBy: sum
+		sourceColumn: calc_beta
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_r_squared
+		dataType: double
+		formatString: 0.00
+		lineageTag: 072377cf-941d-4865-a82d-3b56d95fe444
+		summarizeBy: sum
+		sourceColumn: calc_r_squared
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_p_value
+		dataType: double
+		formatString: 0.00
+		lineageTag: a01f02f4-a029-47fa-b375-cad25e5195b4
+		summarizeBy: sum
+		sourceColumn: calc_p_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_observations
+		dataType: int64
+		lineageTag: 8d4ac522-3bf3-4e42-b695-b9cd8e4ac0ea
+		summarizeBy: sum
+		sourceColumn: calc_observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_max_drawdown_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: b580ee1a-66c8-4610-b8a4-1e6ef0180090
+		summarizeBy: sum
+		sourceColumn: calc_max_drawdown_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_drawdown_peak_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: be37b935-4761-4c72-9c4e-5fefe5479412
+		summarizeBy: none
+		sourceColumn: calc_drawdown_peak_date
+
+		variation Variation
+			isDefault
+			relationship: 7063d187-f65a-46ce-befa-7486f8f823a9
+			defaultHierarchy: LocalDateTable_ab2bed08-885c-48b6-8b89-5f2a0a178690.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calc_drawdown_trough_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 915bcd03-1561-4853-be74-326263f000cf
+		summarizeBy: none
+		sourceColumn: calc_drawdown_trough_date
+
+		variation Variation
+			isDefault
+			relationship: ae15443b-6cc7-4aa1-90ee-988a03ba34c6
+			defaultHierarchy: LocalDateTable_581d5530-89dc-474d-867d-ab93580d13d4.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calc_drawdown_duration_days
+		dataType: int64
+		lineageTag: 33fec78a-9648-4e46-8ae0-bf86e4b15f8e
+		summarizeBy: sum
+		sourceColumn: calc_drawdown_duration_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_return_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 66d4cf38-5bc3-4b39-aacf-1036d768c90d
+		summarizeBy: sum
+		sourceColumn: calc_return_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_sharpe_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: df55ef0d-5e9a-4729-9c5f-2273255082b8
+		summarizeBy: sum
+		sourceColumn: calc_sharpe_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_alpha_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1b60747d-1f51-4325-9a2c-b9cbdb5a29ef
+		summarizeBy: sum
+		sourceColumn: calc_alpha_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_expense_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4eaef314-c02c-49cc-b03e-29c19c6363f7
+		summarizeBy: sum
+		sourceColumn: calc_expense_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_drawdown_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: cbe4bd15-fd8b-48a8-b3a7-ccc2bf49cddb
+		summarizeBy: sum
+		sourceColumn: calc_drawdown_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_fund_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: beb100eb-615d-4a46-9ef1-a9024d7de717
+		summarizeBy: sum
+		sourceColumn: calc_fund_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_tracking_error_nifty50_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: bffc36b1-0d01-4321-9826-f6c0891b5bf0
+		summarizeBy: sum
+		sourceColumn: calc_tracking_error_nifty50_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calc_tracking_error_nifty100_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: c0556c95-e6ff-42bd-8130-29dd55359c0c
+		summarizeBy: sum
+		sourceColumn: calc_tracking_error_nifty100_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactPerformance = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactPerformance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"plan", type text}, {"return_1yr_pct", type number}, {"return_3yr_pct", type number}, {"return_5yr_pct", type number}, {"benchmark_3yr_pct", type number}, {"alpha", type number}, {"beta", type number}, {"sharpe_ratio", type number}, {"sortino_ratio", type number}, {"std_dev_ann_pct", type number}, {"max_drawdown_pct", type number}, {"aum_crore", Int64.Type}, {"expense_ratio_pct", type number}, {"morningstar_rating", Int64.Type}, {"risk_grade", type text}, {"anomaly_flags", type number}, {"has_anomaly", Int64.Type}, {"calc_overall_rank", Int64.Type}, {"calc_scheme_name", type text}, {"calc_fund_house", type text}, {"calc_category", type text}, {"calc_plan", type text}, {"calc_expense_ratio_pct", type number}, {"calc_cagr_1yr_pct", type number}, {"calc_cagr_3yr_pct", type number}, {"calc_cagr_5yr_pct", type number}, {"calc_reported_5yr_return_pct", type number}, {"calc_mean_daily_return_pct", type number}, {"calc_annualised_volatility_pct", type number}, {"calc_sharpe_ratio", type number}, {"calc_sortino_ratio", type number}, {"calc_negative_return_days", Int64.Type}, {"calc_sharpe_rank", Int64.Type}, {"calc_sortino_rank", Int64.Type}, {"calc_benchmark", type text}, {"calc_alpha_daily", type number}, {"calc_alpha_annualised_pct", type number}, {"calc_beta", type number}, {"calc_r_squared", type number}, {"calc_p_value", type number}, {"calc_observations", Int64.Type}, {"calc_max_drawdown_pct", type number}, {"calc_drawdown_peak_date", type date}, {"calc_drawdown_trough_date", type date}, {"calc_drawdown_duration_days", Int64.Type}, {"calc_return_score", type number}, {"calc_sharpe_score", type number}, {"calc_alpha_score", type number}, {"calc_expense_score", type number}, {"calc_drawdown_score", type number}, {"calc_fund_score", type number}, {"calc_tracking_error_nifty50_pct", type number}, {"calc_tracking_error_nifty100_pct", type number}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,67 @@
+table FactFolios
+	lineageTag: 86d8a6d1-9a30-4808-9802-2c5971ec8961
+
+	measure 'Latest Folios' = CALCULATE(SUM(FactFolios[total_folios_crore]), FactFolios[date] = MAX(FactFolios[date]))
+		formatString: 0.00
+		lineageTag: 7e8ab784-01bc-45ca-9caf-398e85bd8990
+
+	column month
+		dataType: string
+		lineageTag: 5db84223-bfa7-4ad9-89ed-ff4142c2a037
+		summarizeBy: none
+		sourceColumn: month
+
+	column total_folios_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5555fe03-9f06-40be-ae03-4680796de6ca
+		summarizeBy: none
+		sourceColumn: total_folios_crore
+
+	column equity_folios_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: e6efd7ea-7b32-4188-840d-462849c19211
+		summarizeBy: none
+		sourceColumn: equity_folios_crore
+
+	column debt_folios_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5162fda6-748f-49a5-926d-84cdcc047469
+		summarizeBy: none
+		sourceColumn: debt_folios_crore
+
+	column hybrid_folios_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5d92cc11-3572-4d12-92b0-71dc94ff3f8b
+		summarizeBy: none
+		sourceColumn: hybrid_folios_crore
+
+	column others_folios_crore
+		dataType: double
+		formatString: 0.00
+		lineageTag: d0b6592c-c95a-4ad4-a84e-79bf115a3261
+		summarizeBy: none
+		sourceColumn: others_folios_crore
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e9bfd3ff-56e8-4857-b5f9-b0df4146d49d
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactFolios = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactFolios.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"month", type text}, {"total_folios_crore", type number}, {"equity_folios_crore", type number}, {"debt_folios_crore", type number}, {"hybrid_folios_crore", type number}, {"others_folios_crore", type number}, {"date", type date}}, "en-US")
+				in
+					Typed
+

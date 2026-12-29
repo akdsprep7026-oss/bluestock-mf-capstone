@@ -1,0 +1,14 @@
+﻿{
+  "name": "Bluestock Official Analytics Theme",
+  "dataColors": [
+    "#414BEA",
+    "#F05537",
+    "#7752FE",
+    "#190482",
+    "#525CEB",
+    "#BFCFE7"
+  ],
+  "background": "#F6F5F5",
+  "foreground": "#222222",
+  "tableAccent": "#414BEA"
+}

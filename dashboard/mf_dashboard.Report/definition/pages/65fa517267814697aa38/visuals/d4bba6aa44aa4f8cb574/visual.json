@@ -1,0 +1,195 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d4bba6aa44aa4f8cb574",
+  "position": {
+    "x": 538,
+    "y": 182,
+    "z": 6000,
+    "height": 260,
+    "width": 726,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFund"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "DimFund.scheme_name",
+              "nativeQueryRef": "Scheme",
+              "displayName": "Scheme"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFund"
+                    }
+                  },
+                  "Property": "amfi_code"
+                }
+              },
+              "queryRef": "DimFund.amfi_code",
+              "nativeQueryRef": "AMFI",
+              "displayName": "AMFI"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund Score"
+                }
+              },
+              "queryRef": "FactPerformance.Fund Score",
+              "nativeQueryRef": "Score",
+              "displayName": "Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund Return 3Y"
+                }
+              },
+              "queryRef": "FactPerformance.Fund Return 3Y",
+              "nativeQueryRef": "Return %",
+              "displayName": "Return %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund Risk"
+                }
+              },
+              "queryRef": "FactPerformance.Fund Risk",
+              "nativeQueryRef": "Risk %",
+              "displayName": "Risk %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund AUM"
+                }
+              },
+              "queryRef": "FactPerformance.Fund AUM",
+              "nativeQueryRef": "AUM Cr",
+              "displayName": "AUM Cr"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactPerformance"
+                  }
+                },
+                "Property": "Fund Score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fund scorecard | Right-click to drill through'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#203B64'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

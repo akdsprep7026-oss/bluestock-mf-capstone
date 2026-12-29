@@ -1,0 +1,133 @@
+table FactTransactions
+	lineageTag: dd6172ab-eb4f-4026-851c-6be3b9ae91e4
+
+	measure 'Transaction Amount' = SUM(FactTransactions[amount_inr])
+		formatString: #,##0
+		lineageTag: 9851aaed-ed50-4031-863d-992fd4a8bbff
+
+	measure 'Transaction Amount Cr' = DIVIDE([Transaction Amount],10000000)
+		formatString: 0.00
+		lineageTag: d6cc7a56-6f66-4463-b682-cba86be089bf
+
+	measure 'Transaction Count' = COUNTROWS(FactTransactions)
+		formatString: #,##0
+		lineageTag: f2df60a2-d58a-4169-b0b8-f0009e51f6a1
+
+	measure 'Average SIP Amount' = CALCULATE(AVERAGE(FactTransactions[amount_inr]), FactTransactions[transaction_type] = "SIP")
+		formatString: #,##0.00
+		lineageTag: 351eb86b-846a-4cfc-8826-35e5bd5587ad
+
+	measure 'Unique Investors' = DISTINCTCOUNT(FactTransactions[investor_id])
+		formatString: #,##0
+		lineageTag: 8f3831c8-652d-40b2-b566-70cdca7b73a0
+
+	column investor_id
+		dataType: string
+		lineageTag: 6b098bfb-2178-4a10-a970-b6792c7b8114
+		summarizeBy: none
+		sourceColumn: investor_id
+
+	column transaction_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 2e96ad92-bc08-4676-8523-b8df239fb573
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		variation Variation
+			isDefault
+			relationship: 74126146-e29a-4a06-b8b9-d6de6d415a90
+			defaultHierarchy: LocalDateTable_7472199f-b028-4609-939d-c354025f5504.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amfi_code
+		dataType: int64
+		lineageTag: 51040b46-8b58-42d0-bb4b-65023487bb3f
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+	column transaction_type
+		dataType: string
+		lineageTag: 250f456d-d7b7-4088-b66c-1982ae41b775
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+	column amount_inr
+		dataType: int64
+		lineageTag: 24140721-571b-4952-838c-6d1cb78f695c
+		summarizeBy: sum
+		sourceColumn: amount_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: c655be70-0811-4494-a339-484cf54d98ee
+		summarizeBy: none
+		sourceColumn: state
+
+	column city
+		dataType: string
+		lineageTag: b6e5428a-f495-46d8-8581-a76064800c3d
+		summarizeBy: none
+		sourceColumn: city
+
+	column city_tier
+		dataType: string
+		lineageTag: 536e8e1f-4096-4810-bfd1-fb531d334b70
+		summarizeBy: none
+		sourceColumn: city_tier
+
+	column age_group
+		dataType: string
+		lineageTag: 7e193e4a-8f07-4edd-b2c9-e55a160cab7d
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column gender
+		dataType: string
+		lineageTag: 32af225d-d83a-4522-a79c-3c99e4781c3b
+		summarizeBy: none
+		sourceColumn: gender
+
+	column annual_income_lakh
+		dataType: double
+		formatString: 0.00
+		lineageTag: 21805d7b-430f-4ffb-9b46-8f4e3c4d8196
+		summarizeBy: sum
+		sourceColumn: annual_income_lakh
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_mode
+		dataType: string
+		lineageTag: dbacc356-c469-49e7-a512-c880414df30f
+		summarizeBy: none
+		sourceColumn: payment_mode
+
+	column kyc_status
+		dataType: string
+		lineageTag: 2e0008b0-e867-4e6c-8bfa-e8e48a3c4416
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f5fc64f6-23bc-4220-980a-88beed7de6ef
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactTransactions = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactTransactions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", Int64.Type}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}, {"date", type date}}, "en-US")
+				in
+					Typed
+

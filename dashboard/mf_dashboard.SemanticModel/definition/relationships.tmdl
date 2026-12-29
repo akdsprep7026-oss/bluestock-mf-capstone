@@ -1,0 +1,78 @@
+relationship 445f191c-101e-46e9-b760-b7c647f84188
+	fromColumn: FactNAV.amfi_code
+	toColumn: DimFund.amfi_code
+
+relationship 88639779-8f82-43e6-8852-6bbae1ac7cf6
+	fromColumn: FactPerformance.amfi_code
+	toColumn: DimFund.amfi_code
+
+relationship 8744dc63-a44e-4153-837b-afd36c0776c1
+	fromColumn: FactTransactions.amfi_code
+	toColumn: DimFund.amfi_code
+
+relationship b1fe39fb-7dbd-4b57-a68b-11c6ebe2e4b4
+	fromColumn: FactHoldings.amfi_code
+	toColumn: DimFund.amfi_code
+
+relationship 001ed001-67a5-4d0c-adc1-32618e78122d
+	fromColumn: FactNAV.date
+	toColumn: DimDate.date
+
+relationship 71d32cc3-2c13-42c2-858e-5c8663317539
+	fromColumn: FactAUM.date
+	toColumn: DimDate.date
+
+relationship 68e94e8e-0c0a-46ca-8d4c-ad7e86247bfd
+	fromColumn: FactSIP.date
+	toColumn: DimDate.date
+
+relationship d4b6db60-a797-4659-a85a-bf32f0c73f62
+	fromColumn: FactCategory.date
+	toColumn: DimDate.date
+
+relationship 3884a9fb-f739-48b1-80df-d8b54af161d1
+	fromColumn: FactFolios.date
+	toColumn: DimDate.date
+
+relationship 19346033-fe15-4021-b8e4-eb4b600a89bb
+	fromColumn: FactTransactions.date
+	toColumn: DimDate.date
+
+relationship 1580b6c6-ad38-4b1e-ae25-00a03af52f85
+	fromColumn: FactHoldings.date
+	toColumn: DimDate.date
+
+relationship d6decc55-9fe4-4ed7-80cf-93ac17cd92c3
+	fromColumn: FactBenchmark.date
+	toColumn: DimDate.date
+
+relationship 500bae83-514b-4e7b-a54e-3fb9f69f7e10
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.date
+	toColumn: LocalDateTable_2a076f77-7866-43cc-a281-5af6da980049.Date
+
+relationship 138dc053-6f6a-4ee3-a0ea-2ce2aabd737c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimFund.launch_date
+	toColumn: LocalDateTable_8c4be554-a8ee-4c61-b308-dcdfd7ab3894.Date
+
+relationship b8a78e43-2206-4e5e-9489-7e7626d791d9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactHoldings.portfolio_date
+	toColumn: LocalDateTable_68c6135e-44be-41fe-b59d-0d044e70f8c3.Date
+
+relationship 7063d187-f65a-46ce-befa-7486f8f823a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactPerformance.calc_drawdown_peak_date
+	toColumn: LocalDateTable_ab2bed08-885c-48b6-8b89-5f2a0a178690.Date
+
+relationship ae15443b-6cc7-4aa1-90ee-988a03ba34c6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactPerformance.calc_drawdown_trough_date
+	toColumn: LocalDateTable_581d5530-89dc-474d-867d-ab93580d13d4.Date
+
+relationship 74126146-e29a-4a06-b8b9-d6de6d415a90
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactTransactions.transaction_date
+	toColumn: LocalDateTable_7472199f-b028-4609-939d-c354025f5504.Date
+

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "532fc1af5c0848178a41",
+  "position": {
+    "x": 16,
+    "y": 182,
+    "z": 5000,
+    "height": 260,
+    "width": 510,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFund"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "DimFund.scheme_name",
+              "nativeQueryRef": "scheme_name",
+              "active": true,
+              "displayName": "scheme_name"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund AUM"
+                }
+              },
+              "queryRef": "FactPerformance.Fund AUM",
+              "nativeQueryRef": "Fund AUM",
+              "displayName": "Fund AUM"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund Score"
+                }
+              },
+              "queryRef": "FactPerformance.Fund Score",
+              "nativeQueryRef": "Fund Score",
+              "displayName": "Fund Score"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund Return 3Y"
+                }
+              },
+              "queryRef": "FactPerformance.Fund Return 3Y",
+              "nativeQueryRef": "Return %",
+              "active": true,
+              "displayName": "Return %"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPerformance"
+                    }
+                  },
+                  "Property": "Fund Risk"
+                }
+              },
+              "queryRef": "FactPerformance.Fund Risk",
+              "nativeQueryRef": "Std dev %",
+              "displayName": "Std dev %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk vs 3-year return | Bubble size: AUM'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#203B64'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,63 @@
+table FactNAV
+	lineageTag: d10e8481-33b8-406e-820c-da2ddfa2eaa5
+
+	measure 'Fund NAV Indexed' = AVERAGE(FactNAV[nav_indexed])
+		formatString: 0.00
+		lineageTag: 9d5fd426-0eaa-4b41-8573-1a93867e3a70
+
+	measure 'Benchmark Indexed' = AVERAGE(FactNAV[nifty50_indexed])
+		formatString: 0.00
+		lineageTag: 68ed7081-2864-49cf-8c0e-7282ee09d15c
+
+	column amfi_code
+		dataType: int64
+		lineageTag: c62a878e-40a0-4953-9eed-cf6f11fb384d
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d261b34a-56de-42e7-8cd6-833d5e93044e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nav
+		dataType: double
+		formatString: 0.00
+		lineageTag: 85e865d0-ed8e-4166-a882-34927f356722
+		summarizeBy: none
+		sourceColumn: nav
+
+	column is_forward_filled
+		dataType: int64
+		lineageTag: 48183347-c83a-47f2-a205-78016a41e70b
+		summarizeBy: none
+		sourceColumn: is_forward_filled
+
+	column nav_indexed
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0fcdb538-cf85-4b0c-9a10-e29363511156
+		summarizeBy: none
+		sourceColumn: nav_indexed
+
+	column nifty50_indexed
+		dataType: double
+		formatString: 0.00
+		lineageTag: bfca35b6-94bb-428a-b6a7-495077540c24
+		summarizeBy: none
+		sourceColumn: nifty50_indexed
+
+	partition FactNAV = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactNAV.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"date", type date}, {"nav", type number}, {"is_forward_filled", Int64.Type}, {"nav_indexed", type number}, {"nifty50_indexed", type number}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,940 @@
+createOrReplace
+
+	model Model
+		culture: en-US
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-US
+		table DimDate
+			lineageTag: 4bf2b777-1a04-48e4-a8f8-0da4c3295b93
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: 3de59748-1af0-47e3-b7e1-4af729b1ae8d
+				formatString: yyyy-MM-dd
+				isKey
+			column 'year'
+				dataType: int64
+				sourceColumn: year
+				summarizeBy: none
+				lineageTag: 38763daf-1924-4b26-afd0-5a3bcf505371
+			column 'month'
+				dataType: string
+				sourceColumn: month
+				summarizeBy: none
+				lineageTag: a07a1cb0-944c-4122-8462-61af5c1490d8
+			column 'month_number'
+				dataType: int64
+				sourceColumn: month_number
+				summarizeBy: none
+				lineageTag: e13ac08c-2168-4647-9764-e7393f8ebb92
+			partition DimDate = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"year", Int64.Type}, {"month", type text}, {"month_number", Int64.Type}}, "en-US")
+					in
+						Typed
+		table DimFund
+			lineageTag: 065d0206-dc18-4059-8899-667d958e5cf5
+			column 'amfi_code'
+				dataType: int64
+				sourceColumn: amfi_code
+				summarizeBy: none
+				lineageTag: cdb68fa0-96d8-4afa-bd23-def0b661b96f
+				isKey
+			column 'fund_house'
+				dataType: string
+				sourceColumn: fund_house
+				summarizeBy: none
+				lineageTag: c13d9c69-8381-4d48-9b96-a1e31f022e2e
+			column 'scheme_name'
+				dataType: string
+				sourceColumn: scheme_name
+				summarizeBy: none
+				lineageTag: f3ff9e37-3bf3-4308-83d2-49cc306fe6c4
+			column 'category'
+				dataType: string
+				sourceColumn: category
+				summarizeBy: none
+				lineageTag: d63e8259-03c6-4e25-a042-1070ca9f3236
+			column 'sub_category'
+				dataType: string
+				sourceColumn: sub_category
+				summarizeBy: none
+				lineageTag: fae9767b-9f45-46a5-a512-a34e6c301143
+			column 'plan'
+				dataType: string
+				sourceColumn: plan
+				summarizeBy: none
+				lineageTag: d91ed81b-635a-4109-8555-19aa5fc359ac
+			column 'launch_date'
+				dataType: dateTime
+				sourceColumn: launch_date
+				summarizeBy: none
+				lineageTag: 4d78f752-71d0-4e90-918e-57c25cba8c0b
+				formatString: yyyy-MM-dd
+			column 'benchmark'
+				dataType: string
+				sourceColumn: benchmark
+				summarizeBy: none
+				lineageTag: 860c69ae-6f52-4441-aa54-02ccb42be80c
+			column 'expense_ratio_pct'
+				dataType: double
+				sourceColumn: expense_ratio_pct
+				summarizeBy: none
+				lineageTag: 99d9ccf4-0f59-412d-9893-a0f658de394c
+				formatString: 0.00
+			column 'exit_load_pct'
+				dataType: double
+				sourceColumn: exit_load_pct
+				summarizeBy: none
+				lineageTag: 51fd420b-35e6-4d08-aabf-7b7c01caf4bc
+				formatString: 0.00
+			column 'min_sip_amount'
+				dataType: int64
+				sourceColumn: min_sip_amount
+				summarizeBy: none
+				lineageTag: 49ff79d0-7222-4731-9fe7-a39ecd266b66
+			column 'min_lumpsum_amount'
+				dataType: int64
+				sourceColumn: min_lumpsum_amount
+				summarizeBy: none
+				lineageTag: 4f8f80ec-6888-4908-911b-2fa0174e2b15
+			column 'fund_manager'
+				dataType: string
+				sourceColumn: fund_manager
+				summarizeBy: none
+				lineageTag: 1a6d9c45-8cf1-44a8-8ae7-b9be6321eb73
+			column 'risk_category'
+				dataType: string
+				sourceColumn: risk_category
+				summarizeBy: none
+				lineageTag: f0468bb4-336f-4d08-9c05-f8b60797fb44
+			column 'sebi_category_code'
+				dataType: string
+				sourceColumn: sebi_category_code
+				summarizeBy: none
+				lineageTag: 5c24c43c-6e52-43f6-8a5e-a8777554a0a7
+			partition DimFund = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\DimFund.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"fund_house", type text}, {"scheme_name", type text}, {"category", type text}, {"sub_category", type text}, {"plan", type text}, {"launch_date", type date}, {"benchmark", type text}, {"expense_ratio_pct", type number}, {"exit_load_pct", type number}, {"min_sip_amount", Int64.Type}, {"min_lumpsum_amount", Int64.Type}, {"fund_manager", type text}, {"risk_category", type text}, {"sebi_category_code", type text}}, "en-US")
+					in
+						Typed
+		table FactAUM
+			lineageTag: 129803eb-bf58-4a93-aa47-50fb44f25e80
+			measure 'Industry AUM (Brief)' = 81
+				formatString: 0.00
+			measure 'Industry Schemes (Brief)' = 1908
+				formatString: #,##0
+			measure 'Covered AUM' = SUM(FactAUM[aum_lakh_crore])
+				formatString: 0.00
+			measure 'Latest Covered AUM' = CALCULATE([Covered AUM], FactAUM[date] = MAX(FactAUM[date]))
+				formatString: 0.00
+			measure 'Latest Covered Schemes' = CALCULATE(SUM(FactAUM[num_schemes]), FactAUM[date] = MAX(FactAUM[date]))
+				formatString: #,##0
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: 5ef05cb0-ab3d-4a4e-a0aa-6ea54428152a
+				formatString: yyyy-MM-dd
+			column 'fund_house'
+				dataType: string
+				sourceColumn: fund_house
+				summarizeBy: none
+				lineageTag: 51489a20-9e34-449d-9a43-b0e69d8da9c3
+			column 'aum_lakh_crore'
+				dataType: double
+				sourceColumn: aum_lakh_crore
+				summarizeBy: none
+				lineageTag: f2be61b4-28ee-450f-9179-ae4daa94573b
+				formatString: 0.00
+			column 'aum_crore'
+				dataType: int64
+				sourceColumn: aum_crore
+				summarizeBy: none
+				lineageTag: 7e99bebb-ea80-49dc-bae9-a86b2ec82598
+			column 'num_schemes'
+				dataType: int64
+				sourceColumn: num_schemes
+				summarizeBy: none
+				lineageTag: 0fbdeddc-b269-4fe7-b65b-616a34266d4a
+			partition FactAUM = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactAUM.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"fund_house", type text}, {"aum_lakh_crore", type number}, {"aum_crore", Int64.Type}, {"num_schemes", Int64.Type}}, "en-US")
+					in
+						Typed
+		table FactBenchmark
+			lineageTag: 2ecdac35-5a8b-498d-8273-cf79b0a92b34
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: c799ffb7-f2c4-4c14-987e-5a8d88f69aae
+				formatString: yyyy-MM-dd
+			column 'index_name'
+				dataType: string
+				sourceColumn: index_name
+				summarizeBy: none
+				lineageTag: d6e16bb4-bcab-4361-875e-dc9eb8eaa4ac
+			column 'close_value'
+				dataType: double
+				sourceColumn: close_value
+				summarizeBy: none
+				lineageTag: 73738e59-f613-4f4f-8434-66ac71159553
+				formatString: 0.00
+			partition FactBenchmark = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactBenchmark.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"index_name", type text}, {"close_value", type number}}, "en-US")
+					in
+						Typed
+		table FactCategory
+			lineageTag: 8706b860-d6eb-4dbe-a8c9-a62af464319c
+			measure 'Net Inflow' = SUM(FactCategory[net_inflow_crore])
+				formatString: #,##0
+			measure 'FY25 Net Inflow' = CALCULATE([Net Inflow], DATESBETWEEN(DimDate[date], DATE(2024,4,1), DATE(2025,3,31)))
+				formatString: #,##0
+			column 'month'
+				dataType: string
+				sourceColumn: month
+				summarizeBy: none
+				lineageTag: 14dd01b2-5e01-4a29-8bba-28cdf4a44718
+			column 'category'
+				dataType: string
+				sourceColumn: category
+				summarizeBy: none
+				lineageTag: 1b0c3584-fe5d-47fb-84de-2a0d3de03b04
+			column 'net_inflow_crore'
+				dataType: double
+				sourceColumn: net_inflow_crore
+				summarizeBy: none
+				lineageTag: bb515181-c77f-4a60-88e2-583e08624d99
+				formatString: 0.00
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: c9010c21-7e95-41e3-b457-3d6794f886e6
+				formatString: yyyy-MM-dd
+			partition FactCategory = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactCategory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"month", type text}, {"category", type text}, {"net_inflow_crore", type number}, {"date", type date}}, "en-US")
+					in
+						Typed
+		table FactFolios
+			lineageTag: 86d8a6d1-9a30-4808-9802-2c5971ec8961
+			measure 'Latest Folios' = CALCULATE(SUM(FactFolios[total_folios_crore]), FactFolios[date] = MAX(FactFolios[date]))
+				formatString: 0.00
+			column 'month'
+				dataType: string
+				sourceColumn: month
+				summarizeBy: none
+				lineageTag: 5db84223-bfa7-4ad9-89ed-ff4142c2a037
+			column 'total_folios_crore'
+				dataType: double
+				sourceColumn: total_folios_crore
+				summarizeBy: none
+				lineageTag: 5555fe03-9f06-40be-ae03-4680796de6ca
+				formatString: 0.00
+			column 'equity_folios_crore'
+				dataType: double
+				sourceColumn: equity_folios_crore
+				summarizeBy: none
+				lineageTag: e6efd7ea-7b32-4188-840d-462849c19211
+				formatString: 0.00
+			column 'debt_folios_crore'
+				dataType: double
+				sourceColumn: debt_folios_crore
+				summarizeBy: none
+				lineageTag: 5162fda6-748f-49a5-926d-84cdcc047469
+				formatString: 0.00
+			column 'hybrid_folios_crore'
+				dataType: double
+				sourceColumn: hybrid_folios_crore
+				summarizeBy: none
+				lineageTag: 5d92cc11-3572-4d12-92b0-71dc94ff3f8b
+				formatString: 0.00
+			column 'others_folios_crore'
+				dataType: double
+				sourceColumn: others_folios_crore
+				summarizeBy: none
+				lineageTag: d0b6592c-c95a-4ad4-a84e-79bf115a3261
+				formatString: 0.00
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: e9bfd3ff-56e8-4857-b5f9-b0df4146d49d
+				formatString: yyyy-MM-dd
+			partition FactFolios = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactFolios.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"month", type text}, {"total_folios_crore", type number}, {"equity_folios_crore", type number}, {"debt_folios_crore", type number}, {"hybrid_folios_crore", type number}, {"others_folios_crore", type number}, {"date", type date}}, "en-US")
+					in
+						Typed
+		table FactHoldings
+			lineageTag: 3421161b-07db-4a78-aa1f-583720a88521
+			column 'amfi_code'
+				dataType: int64
+				sourceColumn: amfi_code
+				summarizeBy: none
+				lineageTag: 66bddb0d-18bc-4ff2-9d43-a2ade5f4b0a5
+			column 'stock_symbol'
+				dataType: string
+				sourceColumn: stock_symbol
+				summarizeBy: none
+				lineageTag: 89c89664-28b1-4ecb-9dae-6dd1eb580d9b
+			column 'stock_name'
+				dataType: string
+				sourceColumn: stock_name
+				summarizeBy: none
+				lineageTag: f2173b89-b243-4f4c-8aa0-69ce438951d0
+			column 'sector'
+				dataType: string
+				sourceColumn: sector
+				summarizeBy: none
+				lineageTag: 2579dd09-5b37-42e3-ac2d-e66927b70106
+			column 'weight_pct'
+				dataType: double
+				sourceColumn: weight_pct
+				summarizeBy: none
+				lineageTag: eefa033c-2a16-4b6b-a820-7df62013d8a4
+				formatString: 0.00
+			column 'market_value_cr'
+				dataType: double
+				sourceColumn: market_value_cr
+				summarizeBy: none
+				lineageTag: 1b52d92f-c289-4b0b-a0f1-0b1bede5cd44
+				formatString: 0.00
+			column 'current_price_inr'
+				dataType: double
+				sourceColumn: current_price_inr
+				summarizeBy: none
+				lineageTag: 4791ae07-ae19-41f4-b80f-0d1af6cdf78b
+				formatString: 0.00
+			column 'portfolio_date'
+				dataType: dateTime
+				sourceColumn: portfolio_date
+				summarizeBy: none
+				lineageTag: 1669ea72-3d17-4b67-8443-6272896cd85c
+				formatString: yyyy-MM-dd
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: e031f5aa-f5ee-4912-8b64-75a173a4010e
+				formatString: yyyy-MM-dd
+			partition FactHoldings = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactHoldings.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"stock_symbol", type text}, {"stock_name", type text}, {"sector", type text}, {"weight_pct", type number}, {"market_value_cr", type number}, {"current_price_inr", type number}, {"portfolio_date", type date}, {"date", type date}}, "en-US")
+					in
+						Typed
+		table FactNAV
+			lineageTag: d10e8481-33b8-406e-820c-da2ddfa2eaa5
+			measure 'Fund NAV Indexed' = AVERAGE(FactNAV[nav_indexed])
+				formatString: 0.00
+			measure 'Benchmark Indexed' = AVERAGE(FactNAV[nifty50_indexed])
+				formatString: 0.00
+			column 'amfi_code'
+				dataType: int64
+				sourceColumn: amfi_code
+				summarizeBy: none
+				lineageTag: c62a878e-40a0-4953-9eed-cf6f11fb384d
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: d261b34a-56de-42e7-8cd6-833d5e93044e
+				formatString: yyyy-MM-dd
+			column 'nav'
+				dataType: double
+				sourceColumn: nav
+				summarizeBy: none
+				lineageTag: 85e865d0-ed8e-4166-a882-34927f356722
+				formatString: 0.00
+			column 'is_forward_filled'
+				dataType: int64
+				sourceColumn: is_forward_filled
+				summarizeBy: none
+				lineageTag: 48183347-c83a-47f2-a205-78016a41e70b
+			column 'nav_indexed'
+				dataType: double
+				sourceColumn: nav_indexed
+				summarizeBy: none
+				lineageTag: 0fcdb538-cf85-4b0c-9a10-e29363511156
+				formatString: 0.00
+			column 'nifty50_indexed'
+				dataType: double
+				sourceColumn: nifty50_indexed
+				summarizeBy: none
+				lineageTag: bfca35b6-94bb-428a-b6a7-495077540c24
+				formatString: 0.00
+			partition FactNAV = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactNAV.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"date", type date}, {"nav", type number}, {"is_forward_filled", Int64.Type}, {"nav_indexed", type number}, {"nifty50_indexed", type number}}, "en-US")
+					in
+						Typed
+		table FactPerformance
+			lineageTag: 9a83da87-98f8-4d8a-8b48-f7aa9545165c
+			measure 'Fund Return 3Y' = AVERAGE(FactPerformance[return_3yr_pct])
+				formatString: 0.00
+			measure 'Fund Risk' = AVERAGE(FactPerformance[std_dev_ann_pct])
+				formatString: 0.00
+			measure 'Fund AUM' = SUM(FactPerformance[aum_crore])
+				formatString: #,##0
+			measure 'Fund Score' = AVERAGE(FactPerformance[calc_fund_score])
+				formatString: 0.00
+			column 'amfi_code'
+				dataType: int64
+				sourceColumn: amfi_code
+				summarizeBy: none
+				lineageTag: e0a746b9-d890-4ab1-8f35-1d3cbfbc19c1
+			column 'scheme_name'
+				dataType: string
+				sourceColumn: scheme_name
+				summarizeBy: none
+				lineageTag: 1969627c-0493-4b90-8fe2-888d7c8a3136
+			column 'fund_house'
+				dataType: string
+				sourceColumn: fund_house
+				summarizeBy: none
+				lineageTag: 7111b31e-8e05-4e6f-98d4-5099718db31e
+			column 'category'
+				dataType: string
+				sourceColumn: category
+				summarizeBy: none
+				lineageTag: e2ca6838-32bf-480d-8610-8166c1718e2f
+			column 'plan'
+				dataType: string
+				sourceColumn: plan
+				summarizeBy: none
+				lineageTag: 1a668b49-28fc-4d2b-a925-cbbf673c59b5
+			column 'return_1yr_pct'
+				dataType: double
+				sourceColumn: return_1yr_pct
+				summarizeBy: none
+				lineageTag: 9e699eb3-fc45-4e8f-a9a5-b1552e8eda60
+				formatString: 0.00
+			column 'return_3yr_pct'
+				dataType: double
+				sourceColumn: return_3yr_pct
+				summarizeBy: none
+				lineageTag: 2abfb63e-1968-4158-8bf4-6d8010467d3e
+				formatString: 0.00
+			column 'return_5yr_pct'
+				dataType: double
+				sourceColumn: return_5yr_pct
+				summarizeBy: none
+				lineageTag: 0f3ef485-9eaf-4774-af73-f28d39608bcb
+				formatString: 0.00
+			column 'benchmark_3yr_pct'
+				dataType: double
+				sourceColumn: benchmark_3yr_pct
+				summarizeBy: none
+				lineageTag: 861d1117-f21b-4b31-b033-4a1b9845c140
+				formatString: 0.00
+			column 'alpha'
+				dataType: double
+				sourceColumn: alpha
+				summarizeBy: none
+				lineageTag: 563a70f0-98f1-44ce-8704-1dcd30b0555e
+				formatString: 0.00
+			column 'beta'
+				dataType: double
+				sourceColumn: beta
+				summarizeBy: none
+				lineageTag: 2ca9ae98-0fc3-4397-9f0f-f63d9d552603
+				formatString: 0.00
+			column 'sharpe_ratio'
+				dataType: double
+				sourceColumn: sharpe_ratio
+				summarizeBy: none
+				lineageTag: 805647dc-4454-4720-8fb0-e4e1e65705c2
+				formatString: 0.00
+			column 'sortino_ratio'
+				dataType: double
+				sourceColumn: sortino_ratio
+				summarizeBy: none
+				lineageTag: 95ed90a6-6f9c-406f-a0d3-4068fb53eb55
+				formatString: 0.00
+			column 'std_dev_ann_pct'
+				dataType: double
+				sourceColumn: std_dev_ann_pct
+				summarizeBy: none
+				lineageTag: 275da508-babd-4217-b1a5-79a0eeec847e
+				formatString: 0.00
+			column 'max_drawdown_pct'
+				dataType: double
+				sourceColumn: max_drawdown_pct
+				summarizeBy: none
+				lineageTag: 5509259a-5efc-47a3-b488-da2aa3b1a934
+				formatString: 0.00
+			column 'aum_crore'
+				dataType: int64
+				sourceColumn: aum_crore
+				summarizeBy: none
+				lineageTag: a8d187ce-4971-4a2d-93fb-e1308666f3d9
+			column 'expense_ratio_pct'
+				dataType: double
+				sourceColumn: expense_ratio_pct
+				summarizeBy: none
+				lineageTag: 5bc45d7b-51f1-487e-bc07-7dcb1fb9ce4c
+				formatString: 0.00
+			column 'morningstar_rating'
+				dataType: int64
+				sourceColumn: morningstar_rating
+				summarizeBy: none
+				lineageTag: 3e5051eb-5c36-4b61-9342-b5b41a2dd767
+			column 'risk_grade'
+				dataType: string
+				sourceColumn: risk_grade
+				summarizeBy: none
+				lineageTag: 33f8d108-8ac8-4b36-96e0-430e1304b3d9
+			column 'anomaly_flags'
+				dataType: double
+				sourceColumn: anomaly_flags
+				summarizeBy: none
+				lineageTag: 5349327d-228a-43f2-84e1-059e05958e33
+				formatString: 0.00
+			column 'has_anomaly'
+				dataType: int64
+				sourceColumn: has_anomaly
+				summarizeBy: none
+				lineageTag: eb8908f0-bad8-4bd9-ace7-fa648ed82485
+			column 'calc_overall_rank'
+				dataType: int64
+				sourceColumn: calc_overall_rank
+				summarizeBy: none
+				lineageTag: 4890bda2-bcd3-4132-b531-6fd5654eff55
+			column 'calc_scheme_name'
+				dataType: string
+				sourceColumn: calc_scheme_name
+				summarizeBy: none
+				lineageTag: 0b0cf787-b1b3-46da-ac6f-c0b948be6edf
+			column 'calc_fund_house'
+				dataType: string
+				sourceColumn: calc_fund_house
+				summarizeBy: none
+				lineageTag: 324f3e6b-43e2-4cba-9b6e-e931eb85a1fb
+			column 'calc_category'
+				dataType: string
+				sourceColumn: calc_category
+				summarizeBy: none
+				lineageTag: 040b7f88-f019-4e62-ad4c-80fb370dc1d0
+			column 'calc_plan'
+				dataType: string
+				sourceColumn: calc_plan
+				summarizeBy: none
+				lineageTag: 4402cf34-8e9e-4d2e-accb-fb8050ff610a
+			column 'calc_expense_ratio_pct'
+				dataType: double
+				sourceColumn: calc_expense_ratio_pct
+				summarizeBy: none
+				lineageTag: e9fb6d05-ccfb-4ef6-bd59-099e981261b3
+				formatString: 0.00
+			column 'calc_cagr_1yr_pct'
+				dataType: double
+				sourceColumn: calc_cagr_1yr_pct
+				summarizeBy: none
+				lineageTag: 37d6fa72-2c86-4785-97d2-a29cc91f812b
+				formatString: 0.00
+			column 'calc_cagr_3yr_pct'
+				dataType: double
+				sourceColumn: calc_cagr_3yr_pct
+				summarizeBy: none
+				lineageTag: df35d295-3b16-46f7-8416-e5af49ea814b
+				formatString: 0.00
+			column 'calc_cagr_5yr_pct'
+				dataType: double
+				sourceColumn: calc_cagr_5yr_pct
+				summarizeBy: none
+				lineageTag: abc36ca0-a19a-4aef-b8be-292904f3c2c1
+				formatString: 0.00
+			column 'calc_reported_5yr_return_pct'
+				dataType: double
+				sourceColumn: calc_reported_5yr_return_pct
+				summarizeBy: none
+				lineageTag: ad028655-e159-4ef2-ae17-47abbb9d42bf
+				formatString: 0.00
+			column 'calc_mean_daily_return_pct'
+				dataType: double
+				sourceColumn: calc_mean_daily_return_pct
+				summarizeBy: none
+				lineageTag: a9024d61-9f53-419e-ba75-8cf2e67754d0
+				formatString: 0.00
+			column 'calc_annualised_volatility_pct'
+				dataType: double
+				sourceColumn: calc_annualised_volatility_pct
+				summarizeBy: none
+				lineageTag: b6d25175-6212-4687-9b54-189789a35577
+				formatString: 0.00
+			column 'calc_sharpe_ratio'
+				dataType: double
+				sourceColumn: calc_sharpe_ratio
+				summarizeBy: none
+				lineageTag: c67d234a-bd88-44e6-884c-6cfdb59eba59
+				formatString: 0.00
+			column 'calc_sortino_ratio'
+				dataType: double
+				sourceColumn: calc_sortino_ratio
+				summarizeBy: none
+				lineageTag: 16c7d781-a069-475a-860a-0df1ad16b520
+				formatString: 0.00
+			column 'calc_negative_return_days'
+				dataType: int64
+				sourceColumn: calc_negative_return_days
+				summarizeBy: none
+				lineageTag: 1fbeeadd-eb46-4fc1-bd5b-24537b27476e
+			column 'calc_sharpe_rank'
+				dataType: int64
+				sourceColumn: calc_sharpe_rank
+				summarizeBy: none
+				lineageTag: 265e90e4-433f-4eb7-943f-a037d363b5ca
+			column 'calc_sortino_rank'
+				dataType: int64
+				sourceColumn: calc_sortino_rank
+				summarizeBy: none
+				lineageTag: 40e77146-063c-4075-a477-3c467810db33
+			column 'calc_benchmark'
+				dataType: string
+				sourceColumn: calc_benchmark
+				summarizeBy: none
+				lineageTag: dd00eaa2-d490-4e92-af89-3e5bbeb53c11
+			column 'calc_alpha_daily'
+				dataType: double
+				sourceColumn: calc_alpha_daily
+				summarizeBy: none
+				lineageTag: fd011baa-8294-4501-ba81-89a5c87305bb
+				formatString: 0.00
+			column 'calc_alpha_annualised_pct'
+				dataType: double
+				sourceColumn: calc_alpha_annualised_pct
+				summarizeBy: none
+				lineageTag: 84b7ce10-19e9-425b-a66b-7993dd949828
+				formatString: 0.00
+			column 'calc_beta'
+				dataType: double
+				sourceColumn: calc_beta
+				summarizeBy: none
+				lineageTag: 0002bdc0-7032-4be9-a6d6-84a1fe3e4c60
+				formatString: 0.00
+			column 'calc_r_squared'
+				dataType: double
+				sourceColumn: calc_r_squared
+				summarizeBy: none
+				lineageTag: 072377cf-941d-4865-a82d-3b56d95fe444
+				formatString: 0.00
+			column 'calc_p_value'
+				dataType: double
+				sourceColumn: calc_p_value
+				summarizeBy: none
+				lineageTag: a01f02f4-a029-47fa-b375-cad25e5195b4
+				formatString: 0.00
+			column 'calc_observations'
+				dataType: int64
+				sourceColumn: calc_observations
+				summarizeBy: none
+				lineageTag: 8d4ac522-3bf3-4e42-b695-b9cd8e4ac0ea
+			column 'calc_max_drawdown_pct'
+				dataType: double
+				sourceColumn: calc_max_drawdown_pct
+				summarizeBy: none
+				lineageTag: b580ee1a-66c8-4610-b8a4-1e6ef0180090
+				formatString: 0.00
+			column 'calc_drawdown_peak_date'
+				dataType: dateTime
+				sourceColumn: calc_drawdown_peak_date
+				summarizeBy: none
+				lineageTag: be37b935-4761-4c72-9c4e-5fefe5479412
+				formatString: yyyy-MM-dd
+			column 'calc_drawdown_trough_date'
+				dataType: dateTime
+				sourceColumn: calc_drawdown_trough_date
+				summarizeBy: none
+				lineageTag: 915bcd03-1561-4853-be74-326263f000cf
+				formatString: yyyy-MM-dd
+			column 'calc_drawdown_duration_days'
+				dataType: int64
+				sourceColumn: calc_drawdown_duration_days
+				summarizeBy: none
+				lineageTag: 33fec78a-9648-4e46-8ae0-bf86e4b15f8e
+			column 'calc_return_score'
+				dataType: double
+				sourceColumn: calc_return_score
+				summarizeBy: none
+				lineageTag: 66d4cf38-5bc3-4b39-aacf-1036d768c90d
+				formatString: 0.00
+			column 'calc_sharpe_score'
+				dataType: double
+				sourceColumn: calc_sharpe_score
+				summarizeBy: none
+				lineageTag: df55ef0d-5e9a-4729-9c5f-2273255082b8
+				formatString: 0.00
+			column 'calc_alpha_score'
+				dataType: double
+				sourceColumn: calc_alpha_score
+				summarizeBy: none
+				lineageTag: 1b60747d-1f51-4325-9a2c-b9cbdb5a29ef
+				formatString: 0.00
+			column 'calc_expense_score'
+				dataType: double
+				sourceColumn: calc_expense_score
+				summarizeBy: none
+				lineageTag: 4eaef314-c02c-49cc-b03e-29c19c6363f7
+				formatString: 0.00
+			column 'calc_drawdown_score'
+				dataType: double
+				sourceColumn: calc_drawdown_score
+				summarizeBy: none
+				lineageTag: cbe4bd15-fd8b-48a8-b3a7-ccc2bf49cddb
+				formatString: 0.00
+			column 'calc_fund_score'
+				dataType: double
+				sourceColumn: calc_fund_score
+				summarizeBy: none
+				lineageTag: beb100eb-615d-4a46-9ef1-a9024d7de717
+				formatString: 0.00
+			column 'calc_tracking_error_nifty50_pct'
+				dataType: double
+				sourceColumn: calc_tracking_error_nifty50_pct
+				summarizeBy: none
+				lineageTag: bffc36b1-0d01-4321-9826-f6c0891b5bf0
+				formatString: 0.00
+			column 'calc_tracking_error_nifty100_pct'
+				dataType: double
+				sourceColumn: calc_tracking_error_nifty100_pct
+				summarizeBy: none
+				lineageTag: c0556c95-e6ff-42bd-8130-29dd55359c0c
+				formatString: 0.00
+			partition FactPerformance = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactPerformance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"plan", type text}, {"return_1yr_pct", type number}, {"return_3yr_pct", type number}, {"return_5yr_pct", type number}, {"benchmark_3yr_pct", type number}, {"alpha", type number}, {"beta", type number}, {"sharpe_ratio", type number}, {"sortino_ratio", type number}, {"std_dev_ann_pct", type number}, {"max_drawdown_pct", type number}, {"aum_crore", Int64.Type}, {"expense_ratio_pct", type number}, {"morningstar_rating", Int64.Type}, {"risk_grade", type text}, {"anomaly_flags", type number}, {"has_anomaly", Int64.Type}, {"calc_overall_rank", Int64.Type}, {"calc_scheme_name", type text}, {"calc_fund_house", type text}, {"calc_category", type text}, {"calc_plan", type text}, {"calc_expense_ratio_pct", type number}, {"calc_cagr_1yr_pct", type number}, {"calc_cagr_3yr_pct", type number}, {"calc_cagr_5yr_pct", type number}, {"calc_reported_5yr_return_pct", type number}, {"calc_mean_daily_return_pct", type number}, {"calc_annualised_volatility_pct", type number}, {"calc_sharpe_ratio", type number}, {"calc_sortino_ratio", type number}, {"calc_negative_return_days", Int64.Type}, {"calc_sharpe_rank", Int64.Type}, {"calc_sortino_rank", Int64.Type}, {"calc_benchmark", type text}, {"calc_alpha_daily", type number}, {"calc_alpha_annualised_pct", type number}, {"calc_beta", type number}, {"calc_r_squared", type number}, {"calc_p_value", type number}, {"calc_observations", Int64.Type}, {"calc_max_drawdown_pct", type number}, {"calc_drawdown_peak_date", type date}, {"calc_drawdown_trough_date", type date}, {"calc_drawdown_duration_days", Int64.Type}, {"calc_return_score", type number}, {"calc_sharpe_score", type number}, {"calc_alpha_score", type number}, {"calc_expense_score", type number}, {"calc_drawdown_score", type number}, {"calc_fund_score", type number}, {"calc_tracking_error_nifty50_pct", type number}, {"calc_tracking_error_nifty100_pct", type number}}, "en-US")
+					in
+						Typed
+		table FactSIP
+			lineageTag: db34a9ba-5e94-42ef-86f0-b7cd5317db94
+			measure 'SIP Inflow' = SUM(FactSIP[sip_inflow_crore])
+				formatString: #,##0
+			measure 'Latest SIP Inflow' = CALCULATE([SIP Inflow], FactSIP[date] = MAX(FactSIP[date]))
+				formatString: #,##0
+			measure 'Nifty 50 Close' = AVERAGE(FactSIP[nifty50_month_end])
+				formatString: #,##0.00
+			column 'month'
+				dataType: string
+				sourceColumn: month
+				summarizeBy: none
+				lineageTag: 0da88328-4dc3-4e00-8e5d-072e68d4d175
+			column 'sip_inflow_crore'
+				dataType: int64
+				sourceColumn: sip_inflow_crore
+				summarizeBy: none
+				lineageTag: 78effca4-3b92-408a-a63e-482c96a167c5
+			column 'active_sip_accounts_crore'
+				dataType: double
+				sourceColumn: active_sip_accounts_crore
+				summarizeBy: none
+				lineageTag: 701d5016-2189-4b3f-8f4c-821a9705cedf
+				formatString: 0.00
+			column 'new_sip_accounts_lakh'
+				dataType: double
+				sourceColumn: new_sip_accounts_lakh
+				summarizeBy: none
+				lineageTag: ae898602-11db-4209-a873-969a6926ffe8
+				formatString: 0.00
+			column 'sip_aum_lakh_crore'
+				dataType: double
+				sourceColumn: sip_aum_lakh_crore
+				summarizeBy: none
+				lineageTag: 40c4fa90-d697-4395-b02d-73e22a135131
+				formatString: 0.00
+			column 'yoy_growth_pct'
+				dataType: double
+				sourceColumn: yoy_growth_pct
+				summarizeBy: none
+				lineageTag: bc1c9722-c263-42ec-8193-f62a563ceab3
+				formatString: 0.00
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: 7e4007f7-247e-4032-9238-b340a053dae2
+				formatString: yyyy-MM-dd
+			column 'nifty50_month_end'
+				dataType: double
+				sourceColumn: nifty50_month_end
+				summarizeBy: none
+				lineageTag: 2baa0cd8-015d-4574-9dcb-51e2a3dfaf49
+				formatString: 0.00
+			partition FactSIP = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactSIP.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"month", type text}, {"sip_inflow_crore", Int64.Type}, {"active_sip_accounts_crore", type number}, {"new_sip_accounts_lakh", type number}, {"sip_aum_lakh_crore", type number}, {"yoy_growth_pct", type number}, {"date", type date}, {"nifty50_month_end", type number}}, "en-US")
+					in
+						Typed
+		table FactTransactions
+			lineageTag: dd6172ab-eb4f-4026-851c-6be3b9ae91e4
+			measure 'Transaction Amount' = SUM(FactTransactions[amount_inr])
+				formatString: #,##0
+			measure 'Transaction Amount Cr' = DIVIDE([Transaction Amount],10000000)
+				formatString: 0.00
+			measure 'Transaction Count' = COUNTROWS(FactTransactions)
+				formatString: #,##0
+			measure 'Average SIP Amount' = CALCULATE(AVERAGE(FactTransactions[amount_inr]), FactTransactions[transaction_type] = "SIP")
+				formatString: #,##0.00
+			measure 'Unique Investors' = DISTINCTCOUNT(FactTransactions[investor_id])
+				formatString: #,##0
+			column 'investor_id'
+				dataType: string
+				sourceColumn: investor_id
+				summarizeBy: none
+				lineageTag: 6b098bfb-2178-4a10-a970-b6792c7b8114
+			column 'transaction_date'
+				dataType: dateTime
+				sourceColumn: transaction_date
+				summarizeBy: none
+				lineageTag: 2e96ad92-bc08-4676-8523-b8df239fb573
+				formatString: yyyy-MM-dd
+			column 'amfi_code'
+				dataType: int64
+				sourceColumn: amfi_code
+				summarizeBy: none
+				lineageTag: 51040b46-8b58-42d0-bb4b-65023487bb3f
+			column 'transaction_type'
+				dataType: string
+				sourceColumn: transaction_type
+				summarizeBy: none
+				lineageTag: 250f456d-d7b7-4088-b66c-1982ae41b775
+			column 'amount_inr'
+				dataType: int64
+				sourceColumn: amount_inr
+				summarizeBy: none
+				lineageTag: 24140721-571b-4952-838c-6d1cb78f695c
+			column 'state'
+				dataType: string
+				sourceColumn: state
+				summarizeBy: none
+				lineageTag: c655be70-0811-4494-a339-484cf54d98ee
+			column 'city'
+				dataType: string
+				sourceColumn: city
+				summarizeBy: none
+				lineageTag: b6e5428a-f495-46d8-8581-a76064800c3d
+			column 'city_tier'
+				dataType: string
+				sourceColumn: city_tier
+				summarizeBy: none
+				lineageTag: 536e8e1f-4096-4810-bfd1-fb531d334b70
+			column 'age_group'
+				dataType: string
+				sourceColumn: age_group
+				summarizeBy: none
+				lineageTag: 7e193e4a-8f07-4edd-b2c9-e55a160cab7d
+			column 'gender'
+				dataType: string
+				sourceColumn: gender
+				summarizeBy: none
+				lineageTag: 32af225d-d83a-4522-a79c-3c99e4781c3b
+			column 'annual_income_lakh'
+				dataType: double
+				sourceColumn: annual_income_lakh
+				summarizeBy: none
+				lineageTag: 21805d7b-430f-4ffb-9b46-8f4e3c4d8196
+				formatString: 0.00
+			column 'payment_mode'
+				dataType: string
+				sourceColumn: payment_mode
+				summarizeBy: none
+				lineageTag: dbacc356-c469-49e7-a512-c880414df30f
+			column 'kyc_status'
+				dataType: string
+				sourceColumn: kyc_status
+				summarizeBy: none
+				lineageTag: 2e0008b0-e867-4e6c-8bfa-e8e48a3c4416
+			column 'date'
+				dataType: dateTime
+				sourceColumn: date
+				summarizeBy: none
+				lineageTag: f5fc64f6-23bc-4220-980a-88beed7de6ef
+				formatString: yyyy-MM-dd
+			partition FactTransactions = m
+				mode: import
+				source =
+					let
+						Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactTransactions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						Typed = Table.TransformColumnTypes(Headers, {{"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", Int64.Type}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}, {"date", type date}}, "en-US")
+					in
+						Typed
+		relationship 445f191c-101e-46e9-b760-b7c647f84188
+			fromColumn: FactNAV.amfi_code
+			toColumn: DimFund.amfi_code
+		relationship 88639779-8f82-43e6-8852-6bbae1ac7cf6
+			fromColumn: FactPerformance.amfi_code
+			toColumn: DimFund.amfi_code
+		relationship 8744dc63-a44e-4153-837b-afd36c0776c1
+			fromColumn: FactTransactions.amfi_code
+			toColumn: DimFund.amfi_code
+		relationship b1fe39fb-7dbd-4b57-a68b-11c6ebe2e4b4
+			fromColumn: FactHoldings.amfi_code
+			toColumn: DimFund.amfi_code
+		relationship 001ed001-67a5-4d0c-adc1-32618e78122d
+			fromColumn: FactNAV.date
+			toColumn: DimDate.date
+		relationship 71d32cc3-2c13-42c2-858e-5c8663317539
+			fromColumn: FactAUM.date
+			toColumn: DimDate.date
+		relationship 68e94e8e-0c0a-46ca-8d4c-ad7e86247bfd
+			fromColumn: FactSIP.date
+			toColumn: DimDate.date
+		relationship d4b6db60-a797-4659-a85a-bf32f0c73f62
+			fromColumn: FactCategory.date
+			toColumn: DimDate.date
+		relationship 3884a9fb-f739-48b1-80df-d8b54af161d1
+			fromColumn: FactFolios.date
+			toColumn: DimDate.date
+		relationship 19346033-fe15-4021-b8e4-eb4b600a89bb
+			fromColumn: FactTransactions.date
+			toColumn: DimDate.date
+		relationship 1580b6c6-ad38-4b1e-ae25-00a03af52f85
+			fromColumn: FactHoldings.date
+			toColumn: DimDate.date
+		relationship d6decc55-9fe4-4ed7-80cf-93ac17cd92c3
+			fromColumn: FactBenchmark.date
+			toColumn: DimDate.date

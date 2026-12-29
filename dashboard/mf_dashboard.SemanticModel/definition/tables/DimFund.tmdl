@@ -1,0 +1,122 @@
+table DimFund
+	lineageTag: 065d0206-dc18-4059-8899-667d958e5cf5
+
+	column amfi_code
+		dataType: int64
+		isKey
+		lineageTag: cdb68fa0-96d8-4afa-bd23-def0b661b96f
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+	column fund_house
+		dataType: string
+		lineageTag: c13d9c69-8381-4d48-9b96-a1e31f022e2e
+		summarizeBy: none
+		sourceColumn: fund_house
+
+	column scheme_name
+		dataType: string
+		lineageTag: f3ff9e37-3bf3-4308-83d2-49cc306fe6c4
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+	column category
+		dataType: string
+		lineageTag: d63e8259-03c6-4e25-a042-1070ca9f3236
+		summarizeBy: none
+		sourceColumn: category
+
+	column sub_category
+		dataType: string
+		lineageTag: fae9767b-9f45-46a5-a512-a34e6c301143
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	column plan
+		dataType: string
+		lineageTag: d91ed81b-635a-4109-8555-19aa5fc359ac
+		summarizeBy: none
+		sourceColumn: plan
+
+	column launch_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 4d78f752-71d0-4e90-918e-57c25cba8c0b
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		variation Variation
+			isDefault
+			relationship: 138dc053-6f6a-4ee3-a0ea-2ce2aabd737c
+			defaultHierarchy: LocalDateTable_8c4be554-a8ee-4c61-b308-dcdfd7ab3894.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column benchmark
+		dataType: string
+		lineageTag: 860c69ae-6f52-4441-aa54-02ccb42be80c
+		summarizeBy: none
+		sourceColumn: benchmark
+
+	column expense_ratio_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 99d9ccf4-0f59-412d-9893-a0f658de394c
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit_load_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 51fd420b-35e6-4d08-aabf-7b7c01caf4bc
+		summarizeBy: sum
+		sourceColumn: exit_load_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_sip_amount
+		dataType: int64
+		lineageTag: 49ff79d0-7222-4731-9fe7-a39ecd266b66
+		summarizeBy: sum
+		sourceColumn: min_sip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_lumpsum_amount
+		dataType: int64
+		lineageTag: 4f8f80ec-6888-4908-911b-2fa0174e2b15
+		summarizeBy: sum
+		sourceColumn: min_lumpsum_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_manager
+		dataType: string
+		lineageTag: 1a6d9c45-8cf1-44a8-8ae7-b9be6321eb73
+		summarizeBy: none
+		sourceColumn: fund_manager
+
+	column risk_category
+		dataType: string
+		lineageTag: f0468bb4-336f-4d08-9c05-f8b60797fb44
+		summarizeBy: none
+		sourceColumn: risk_category
+
+	column sebi_category_code
+		dataType: string
+		lineageTag: 5c24c43c-6e52-43f6-8a5e-a8777554a0a7
+		summarizeBy: none
+		sourceColumn: sebi_category_code
+
+	partition DimFund = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\DimFund.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"fund_house", type text}, {"scheme_name", type text}, {"category", type text}, {"sub_category", type text}, {"plan", type text}, {"launch_date", type date}, {"benchmark", type text}, {"expense_ratio_pct", type number}, {"exit_load_pct", type number}, {"min_sip_amount", Int64.Type}, {"min_lumpsum_amount", Int64.Type}, {"fund_manager", type text}, {"risk_category", type text}, {"sebi_category_code", type text}}, "en-US")
+				in
+					Typed
+

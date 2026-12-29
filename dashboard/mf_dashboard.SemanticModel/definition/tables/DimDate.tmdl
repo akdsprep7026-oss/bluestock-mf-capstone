@@ -1,0 +1,50 @@
+table DimDate
+	lineageTag: 4bf2b777-1a04-48e4-a8f8-0da4c3295b93
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 3de59748-1af0-47e3-b7e1-4af729b1ae8d
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 500bae83-514b-4e7b-a54e-3fb9f69f7e10
+			defaultHierarchy: LocalDateTable_2a076f77-7866-43cc-a281-5af6da980049.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 38763daf-1924-4b26-afd0-5a3bcf505371
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: string
+		lineageTag: a07a1cb0-944c-4122-8462-61af5c1490d8
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_number
+		dataType: int64
+		lineageTag: e13ac08c-2168-4647-9764-e7393f8ebb92
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"year", Int64.Type}, {"month", type text}, {"month_number", Int64.Type}}, "en-US")
+				in
+					Typed
+

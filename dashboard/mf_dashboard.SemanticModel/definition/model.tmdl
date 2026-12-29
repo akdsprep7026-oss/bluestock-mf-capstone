@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+annotation PBI_QueryOrder = ["DimDate","DimFund","FactAUM","FactBenchmark","FactCategory","FactFolios","FactHoldings","FactNAV","FactPerformance","FactSIP","FactTransactions"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table DimDate
+ref table DimFund
+ref table FactAUM
+ref table FactBenchmark
+ref table FactCategory
+ref table FactFolios
+ref table FactHoldings
+ref table FactNAV
+ref table FactPerformance
+ref table FactSIP
+ref table FactTransactions
+ref table DateTableTemplate_5a2767ab-5251-4464-aaad-41bf08b0d742
+ref table LocalDateTable_2a076f77-7866-43cc-a281-5af6da980049
+ref table LocalDateTable_8c4be554-a8ee-4c61-b308-dcdfd7ab3894
+ref table LocalDateTable_68c6135e-44be-41fe-b59d-0d044e70f8c3
+ref table LocalDateTable_ab2bed08-885c-48b6-8b89-5f2a0a178690
+ref table LocalDateTable_581d5530-89dc-474d-867d-ab93580d13d4
+ref table LocalDateTable_7472199f-b028-4609-939d-c354025f5504
+
+ref cultureInfo en-US
+

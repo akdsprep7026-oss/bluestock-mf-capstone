@@ -9,3 +9,8 @@ env/
 data/quarantine/
 .ipynb_checkpoints/
 .DS_Store
+
+# Power BI local cache and temporary files
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix.lock

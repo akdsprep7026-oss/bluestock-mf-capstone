@@ -1,0 +1,87 @@
+table FactHoldings
+	lineageTag: 3421161b-07db-4a78-aa1f-583720a88521
+
+	column amfi_code
+		dataType: int64
+		lineageTag: 66bddb0d-18bc-4ff2-9d43-a2ade5f4b0a5
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+	column stock_symbol
+		dataType: string
+		lineageTag: 89c89664-28b1-4ecb-9dae-6dd1eb580d9b
+		summarizeBy: none
+		sourceColumn: stock_symbol
+
+	column stock_name
+		dataType: string
+		lineageTag: f2173b89-b243-4f4c-8aa0-69ce438951d0
+		summarizeBy: none
+		sourceColumn: stock_name
+
+	column sector
+		dataType: string
+		lineageTag: 2579dd09-5b37-42e3-ac2d-e66927b70106
+		summarizeBy: none
+		sourceColumn: sector
+
+	column weight_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: eefa033c-2a16-4b6b-a820-7df62013d8a4
+		summarizeBy: sum
+		sourceColumn: weight_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_cr
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1b52d92f-c289-4b0b-a0f1-0b1bede5cd44
+		summarizeBy: sum
+		sourceColumn: market_value_cr
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_price_inr
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4791ae07-ae19-41f4-b80f-0d1af6cdf78b
+		summarizeBy: sum
+		sourceColumn: current_price_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column portfolio_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 1669ea72-3d17-4b67-8443-6272896cd85c
+		summarizeBy: none
+		sourceColumn: portfolio_date
+
+		variation Variation
+			isDefault
+			relationship: b8a78e43-2206-4e5e-9489-7e7626d791d9
+			defaultHierarchy: LocalDateTable_68c6135e-44be-41fe-b59d-0d044e70f8c3.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e031f5aa-f5ee-4912-8b64-75a173a4010e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactHoldings = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\dashboard\data\FactHoldings.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"amfi_code", Int64.Type}, {"stock_symbol", type text}, {"stock_name", type text}, {"sector", type text}, {"weight_pct", type number}, {"market_value_cr", type number}, {"current_price_inr", type number}, {"portfolio_date", type date}, {"date", type date}}, "en-US")
+				in
+					Typed
+
