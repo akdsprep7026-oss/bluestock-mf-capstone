@@ -48,10 +48,11 @@ def main() -> int:
             ("Execute performance notebook", ["-m", "jupyter", "nbconvert", "--to",
                  "notebook", "--execute", "--inplace", "--ExecutePreprocessor.timeout=900",
                  f"--ExecutePreprocessor.kernel_name={args.kernel}",
-                 "notebooks/Performance_Analytics.ipynb"]),
+                 "notebooks/04_performance_analytics.ipynb"]),
             ("EDA and risk analytics", ["scripts/build_eda_risk_notebooks.py",
                  "--project-root", str(ROOT), "--kernel", args.kernel]),
             ("Dashboard CSV preparation", ["scripts/prepare_dashboard_data.py"]),
+            ("Ingestion and cleaning evidence notebooks", ["scripts/build_etl_notebooks.py", "--kernel", args.kernel]),
         ]
         if args.rebuild_powerbi_model:
             steps.append(("Generate TMDL", ["scripts/build_powerbi_model.py"]))
@@ -61,7 +62,7 @@ def main() -> int:
         print("Offline analytics refreshed. Saved PBIX/PDF/PNG and final deliverables were not overwritten.")
         print("Refresh the PBIX in Power BI Desktop and re-export if inputs or results have changed.")
         print(f"Detailed execution log: {LOG}")
-        return subprocess.call([sys.executable, "scripts/validate_release.py"], cwd=ROOT)
+        return subprocess.call([sys.executable, "scripts/validate_release.py", "--offline-only"], cwd=ROOT)
     except (subprocess.CalledProcessError, ImportError) as exc:
         print(f"[FAILED] {exc}\nSee {LOG}", file=sys.stderr)
         return 1

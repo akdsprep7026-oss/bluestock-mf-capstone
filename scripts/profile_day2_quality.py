@@ -4,7 +4,7 @@ import pandas as pd
 
 def load_file(tag):
     """Read the uniquely identified source CSV by dataset prefix."""
-    root = Path("data/raw")
+    root = Path(__file__).resolve().parents[1] / "data/raw"
     matches = sorted({*root.glob(f"{tag}_*.csv"), *root.glob(f"*-{tag}_*.csv")})
     if len(matches) != 1:
         raise FileNotFoundError(f"Expected one file for {tag}, found {len(matches)}")

@@ -41,8 +41,8 @@ measures = {
         ("Latest Folios", "CALCULATE(SUM(FactFolios[total_folios_crore]), FactFolios[date] = MAX(FactFolios[date]))", "0.00")
     ],
     "FactPerformance": [
-        ("Fund Return 3Y", "AVERAGE(FactPerformance[return_3yr_pct])", "0.00"),
-        ("Fund Risk", "AVERAGE(FactPerformance[std_dev_ann_pct])", "0.00"),
+        ("Fund Return 3Y", "AVERAGE(FactPerformance[calc_cagr_3yr_pct])", "0.00"),
+        ("Fund Risk", "AVERAGE(FactPerformance[calc_annualised_volatility_pct])", "0.00"),
         ("Fund AUM", "SUM(FactPerformance[aum_crore])", "#,##0"),
         ("Fund Score", "AVERAGE(FactPerformance[calc_fund_score])", "0.00")
     ],
@@ -59,7 +59,7 @@ measures = {
     ],
     "FactCategory": [
         ("Net Inflow", "SUM(FactCategory[net_inflow_crore])", "#,##0"),
-        ("FY25 Net Inflow", "CALCULATE([Net Inflow], DATESBETWEEN(DimDate[date], DATE(2024,4,1), DATE(2025,3,31)))", "#,##0")
+        ("FY25 Net Inflow", "CALCULATE([Net Inflow], FILTER(ALL(DimDate), DimDate[date] >= DATE(2024,4,1) && DimDate[date] <= DATE(2025,3,31)))", "#,##0")
     ]
 }
 

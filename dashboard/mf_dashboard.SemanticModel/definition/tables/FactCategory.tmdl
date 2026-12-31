@@ -5,7 +5,7 @@ table FactCategory
 		formatString: #,##0
 		lineageTag: 396fbdda-7842-480c-b524-9f30debbd704
 
-	measure 'FY25 Net Inflow' = CALCULATE([Net Inflow], DATESBETWEEN(DimDate[date], DATE(2024,4,1), DATE(2025,3,31)))
+	measure 'FY25 Net Inflow' = CALCULATE([Net Inflow], FILTER(ALL(DimDate), DimDate[date] >= DATE(2024,4,1) && DimDate[date] <= DATE(2025,3,31)))
 		formatString: #,##0
 		lineageTag: 915dbf7c-0b74-465e-8352-6563a51d5337
 

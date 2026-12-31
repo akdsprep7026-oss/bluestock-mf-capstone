@@ -1,11 +1,11 @@
 table FactPerformance
 	lineageTag: 9a83da87-98f8-4d8a-8b48-f7aa9545165c
 
-	measure 'Fund Return 3Y' = AVERAGE(FactPerformance[return_3yr_pct])
+	measure 'Fund Return 3Y' = AVERAGE(FactPerformance[calc_cagr_3yr_pct])
 		formatString: 0.00
 		lineageTag: 656e0238-97c2-4d12-9a15-d012c463a270
 
-	measure 'Fund Risk' = AVERAGE(FactPerformance[std_dev_ann_pct])
+	measure 'Fund Risk' = AVERAGE(FactPerformance[calc_annualised_volatility_pct])
 		formatString: 0.00
 		lineageTag: e04bc5d5-1f43-4e4f-ae34-6ed13b6d491d
 

@@ -3,9 +3,9 @@
   "name": "53a768f68ee84bad9284",
   "position": {
     "x": 16,
-    "y": 204,
+    "y": 184,
     "z": 5000,
-    "height": 54,
+    "height": 49,
     "width": 1248,
     "tabOrder": 5000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "December 2025 industry figures per capstone brief. Supplied dataset covers 10 AMCs: INR 62.74 lakh crore and 1,522 schemes.",
+                    "value": "Brief (Dec 2025): industry totals. Covered: 10 AMCs, INR 62.74 lakh crore, 1,522 schemes. Year filters dated data; AMC filters AUM only.",
                     "textStyle": {
                       "fontSize": "12pt"
                     }

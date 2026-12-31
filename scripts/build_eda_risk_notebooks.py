@@ -470,7 +470,7 @@ display(hhi.round(4))
 fig,ax=plt.subplots(figsize=(10,9))
 plot=hhi.sort_values("sector_hhi")
 ax.barh(plot.amfi_code.astype(str),plot.sector_hhi,color=P)
-ax.set(title="Sector allocation concentration | equity funds",xlabel="Sector HHI (0â€“1)",ylabel="AMFI code")
+ax.set(title="Sector allocation concentration | equity funds",xlabel="Sector HHI (0-1)",ylabel="AMFI code")
 save(fig,"05_sector_hhi.png")
 '''),
 ("md","## Five advanced findings (generated from calculations)"),
@@ -527,7 +527,7 @@ def build(name, cells, expected_insights, report_name):
     print("\n".join(lines),flush=True)
     for i,insight in enumerate(found,1): print(f"{i}. {insight}")
 
-build("EDA_Analysis.ipynb",EDA,10,"day4_eda_report.txt")
-build("Advanced_Analytics.ipynb",ADV,5,"day5_advanced_report.txt")
+build("03_eda_analysis.ipynb",EDA,10,"day4_eda_report.txt")
+build("05_advanced_analytics.ipynb",ADV,5,"day5_advanced_report.txt")
 print("DAY 4 + DAY 5 COMPLETE. Review the two reports and charts before committing.")
 

@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 .venv/
 venv/
@@ -17,3 +17,9 @@ data/quarantine/
 
 # Generated pipeline execution log
 reports/pipeline_run.log
+# Local database and SQLite journal files
+data/db/*.db*
+# Downloaded release archives and local backups
+Bluestock_Rubric_Alignment.zip
+*.rubric-backup
+

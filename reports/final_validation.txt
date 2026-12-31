@@ -35,13 +35,16 @@
 [PASS] NAV validity and imputation count
 [PASS] 45,960 valid daily returns for 40 schemes
 [PASS] Scorecard and CAGR coverage
+[PASS] Independent trading-day CAGR, Sharpe, alpha/beta, VaR and CVaR for all 40 schemes
 [PASS] alpha_beta.csv: 40 rows
 [PASS] var_cvar_report.csv: 40 rows
 [PASS] sector_hhi_report.csv: 34 rows
 [PASS] sip_continuity_report.csv: 1362 rows
-[PASS] Performance_Analytics: saved executed cells, no error outputs
-[PASS] EDA_Analysis: saved executed cells, no error outputs
-[PASS] Advanced_Analytics: saved executed cells, no error outputs
+[PASS] 01_data_ingestion: saved executed cells, no error outputs
+[PASS] 02_data_cleaning: saved executed cells, no error outputs
+[PASS] 03_eda_analysis: saved executed cells, no error outputs
+[PASS] 04_performance_analytics: saved executed cells, no error outputs
+[PASS] 05_advanced_analytics: saved executed cells, no error outputs
 [PASS] At least 15 EDA charts
 [PASS] Benchmark and rolling Sharpe charts
 [PASS] 11 dashboard import CSVs
@@ -49,20 +52,25 @@
 [PASS] reports/Final_Report.pdf: 18 pages
 [PASS] Four dashboard PNGs
 [PASS] PBIX package integrity (not live rendering)
+[PASS] Four report pages plus hidden detail page
+[PASS] Industry Overview: 2 slicers in final PBIX
+[PASS] Fund Performance: 4 slicers in final PBIX
+[PASS] Investor Analytics: 3 slicers in final PBIX
+[PASS] SIP & Market Trends: 2 slicers in final PBIX
+[PASS] NAV Detail: 2 slicers in final PBIX
 [PASS] PPTX package: 12 slides
 [PASS] All Python modules parse successfully
 [PASS] README and data dictionary present
+[PASS] Release file verified: dashboard/bluestock_mf.pbix
+[PASS] Release file verified: dashboard/Dashboard.pdf
+[PASS] Release file verified: reports/Final_Report.pdf
+[PASS] Release file verified: reports/Presentation.pptx
+[PASS] Release file verified: data/processed/fund_scorecard.csv
+[PASS] Release file verified: data/processed/alpha_beta.csv
+[PASS] Release file verified: data/processed/var_cvar_report.csv
+[PASS] Release file verified: dashboard/screenshots/01_industry_overview.png
+[PASS] Release file verified: dashboard/screenshots/02_fund_performance.png
+[PASS] Release file verified: dashboard/screenshots/03_investor_analytics.png
+[PASS] Release file verified: dashboard/screenshots/04_sip_market_trends.png
 
-RELEASE CHECKS PASSED. Power BI live interactions and fresh end-to-end execution are separate checks.
-
-ADDITIONAL ISOLATED REPRODUCTION TESTS
-[PASS] Ingestion and fund master validation
-[PASS] Data cleaning and ten SQL queries against the saved database
-[PASS] Dashboard import CSV preparation and PDF-to-PNG export
-[PASS] Stored Performance, EDA and Advanced notebook code cells in static mode
-[PASS] All 18 processed CSVs matched the uploaded snapshot (numeric tolerance 1e-6)
-[PASS] 18 report pages rendered; 12 presentation slides rendered and visually reviewed
-[PASS] Presentation package and layout validator (0 findings)
-NOT RUN: Fresh SQLAlchemy load, full Jupyter kernel/Plotly execution in this environment
-MANUAL: Windows Power BI Desktop refresh, slicers, drill-through, tooltips and secondary axis
-PENDING: Local final Git commit, push, v1.0 tag; optional cloud deployment not performed
+RELEASE CHECKS PASSED. Live interactions must also be tested by the repository owner.

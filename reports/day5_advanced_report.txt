@@ -1,4 +1,4 @@
-Advanced_Analytics.ipynb
+05_advanced_analytics.ipynb
 Advanced checks PASS | 40 VaR/CVaR rows | 34 equity HHIs | 1362 SIP-eligible investors
 
 1. SBI Small Cap Fund - Direct Plan - Growth (119599) has the largest daily 95% historical VaR loss estimate (2.69%); ABSL Small Cap Fund - Regular - Growth has the largest CVaR loss estimate (3.25%) (Chart 01).

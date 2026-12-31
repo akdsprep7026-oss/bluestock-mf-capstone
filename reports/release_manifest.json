@@ -1,0 +1,17 @@
+{
+  "version": "v1.0.1",
+  "desktop_review_attested_by_user": true,
+  "sha256": {
+    "dashboard/bluestock_mf.pbix": "d5fb20003da15b745e0db50e7b04da64e153cce4c58fd1623efa0b8166738b37",
+    "dashboard/Dashboard.pdf": "76aa4d18b8e9256be840fef1bc544b68efdbc386aa8a53660f140145376e0505",
+    "reports/Final_Report.pdf": "ca0c1d67c88a75fc79839a8f7217eadf43a75083a931736427ef76197b5ff135",
+    "reports/Presentation.pptx": "f7453b1014d6eaa00cd32f693df90281282304af948316f17ccf2e9e9dffbfa9",
+    "data/processed/fund_scorecard.csv": "28fbaa35e374d704b1bf4edd54bfa06d2ca1222b5ebd5bedcbd05fe676b63af7",
+    "data/processed/alpha_beta.csv": "4d9d8ebdd94957285c88ef147cbe5027062ad478bf1d3afac041df49626ffcea",
+    "data/processed/var_cvar_report.csv": "dc5ef95e519bd677ac85e1bd2096f9b205e246cf6baa25c40d44bbce3c1144e1",
+    "dashboard/screenshots/01_industry_overview.png": "7d03065331974f9fffc47e2f3f48672d57c40b8776502a11336b45c7fb00de47",
+    "dashboard/screenshots/02_fund_performance.png": "e0fc96f165a780e49ba46e737a1ed1e18ac55c1f944b789c32dbad6115176a64",
+    "dashboard/screenshots/03_investor_analytics.png": "2e13fcf114bccc5a4cebc929228f914e3de1cf2dee2376d8ce789860c317fa40",
+    "dashboard/screenshots/04_sip_market_trends.png": "5e4fe277e9a9ccb37e77b6a3dc81620e084933c67515176d04d306eb58c9e7aa"
+  }
+}

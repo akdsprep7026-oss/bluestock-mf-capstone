@@ -3,9 +3,9 @@
   "name": "604131897df8483db944",
   "position": {
     "x": 15.951005192384503,
-    "y": 85.890027958993471,
+    "y": 154,
     "z": 1000,
-    "height": 270,
+    "height": 237,
     "width": 1248,
     "tabOrder": 1000
   },
@@ -97,7 +97,21 @@
             "secShowAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "secShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

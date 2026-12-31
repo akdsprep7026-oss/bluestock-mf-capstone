@@ -3,9 +3,10 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-RAW = Path("data/raw")
-OUT = Path("data/processed")
-REPORT = Path("reports/day2_cleaning_report.txt")
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data/raw"
+OUT = ROOT / "data/processed"
+REPORT = ROOT / "reports/day2_cleaning_report.txt"
 
 OUT.mkdir(parents=True, exist_ok=True)
 REPORT.parent.mkdir(parents=True, exist_ok=True)

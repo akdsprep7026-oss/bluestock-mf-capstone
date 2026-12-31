@@ -5,10 +5,11 @@ import pandas as pd
 from sqlalchemy import create_engine, event
 from sqlalchemy.engine import URL
 
-ROOT = Path(".")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
 SQL = ROOT / "sql"
-DB = ROOT / "bluestock_mf.db"
+DB = ROOT / "data" / "db" / "bluestock_mf.db"
+DB.parent.mkdir(parents=True, exist_ok=True)
 REPORT = ROOT / "reports" / "day2_database_load_report.txt"
 
 def read_csv(name):
@@ -238,7 +239,7 @@ for table_name, df in tables.items():
 report = [
     "BLUESTOCK DAY 2 - DATABASE LOAD REPORT",
     "=" * 55,
-    f"Database: {DB.resolve()}",
+    f"Database: {DB.relative_to(ROOT).as_posix()}",
     ""
 ]
 

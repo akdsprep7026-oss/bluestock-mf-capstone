@@ -2,7 +2,7 @@
 from pathlib import Path
 import pandas as pd
 
-for file in sorted(Path("data/raw").glob("*.csv")):
+for file in sorted((Path(__file__).resolve().parents[1] / "data/raw").glob("*.csv")):
     try:
         df = pd.read_csv(file, low_memory=False)
 

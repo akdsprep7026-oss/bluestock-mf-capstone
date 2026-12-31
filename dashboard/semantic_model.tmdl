@@ -5,29 +5,29 @@ createOrReplace
 		defaultPowerBIDataSourceVersion: powerBI_V3
 		sourceQueryCulture: en-US
 		table DimDate
-			lineageTag: 4bf2b777-1a04-48e4-a8f8-0da4c3295b93
+			lineageTag: 61d60ae0-1288-440b-b959-f8f806e5afcd
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: 3de59748-1af0-47e3-b7e1-4af729b1ae8d
+				lineageTag: 2fb81dfa-2f9f-4e09-b9ad-f4e211dc7c45
 				formatString: yyyy-MM-dd
 				isKey
 			column 'year'
 				dataType: int64
 				sourceColumn: year
 				summarizeBy: none
-				lineageTag: 38763daf-1924-4b26-afd0-5a3bcf505371
+				lineageTag: 236fa9eb-c00d-40d1-b08c-e7efe41c2a43
 			column 'month'
 				dataType: string
 				sourceColumn: month
 				summarizeBy: none
-				lineageTag: a07a1cb0-944c-4122-8462-61af5c1490d8
+				lineageTag: 8741b10c-ada3-4489-a54e-e41d5e2f422e
 			column 'month_number'
 				dataType: int64
 				sourceColumn: month_number
 				summarizeBy: none
-				lineageTag: e13ac08c-2168-4647-9764-e7393f8ebb92
+				lineageTag: 32a4e58b-5dd1-4752-a0a6-53fdf1568e01
 			partition DimDate = m
 				mode: import
 				source =
@@ -38,86 +38,86 @@ createOrReplace
 					in
 						Typed
 		table DimFund
-			lineageTag: 065d0206-dc18-4059-8899-667d958e5cf5
+			lineageTag: 58c1dda4-7287-430f-aedc-bad8c2e556e7
 			column 'amfi_code'
 				dataType: int64
 				sourceColumn: amfi_code
 				summarizeBy: none
-				lineageTag: cdb68fa0-96d8-4afa-bd23-def0b661b96f
+				lineageTag: 403e7140-1aee-42fd-b733-93a95255f211
 				isKey
 			column 'fund_house'
 				dataType: string
 				sourceColumn: fund_house
 				summarizeBy: none
-				lineageTag: c13d9c69-8381-4d48-9b96-a1e31f022e2e
+				lineageTag: 7310d848-2efa-4e35-b7d9-4f70e6bb5409
 			column 'scheme_name'
 				dataType: string
 				sourceColumn: scheme_name
 				summarizeBy: none
-				lineageTag: f3ff9e37-3bf3-4308-83d2-49cc306fe6c4
+				lineageTag: 3ed10f56-b92a-4b7f-80e0-c975bac466f7
 			column 'category'
 				dataType: string
 				sourceColumn: category
 				summarizeBy: none
-				lineageTag: d63e8259-03c6-4e25-a042-1070ca9f3236
+				lineageTag: 1479599b-35e5-48ea-852e-259fd4731767
 			column 'sub_category'
 				dataType: string
 				sourceColumn: sub_category
 				summarizeBy: none
-				lineageTag: fae9767b-9f45-46a5-a512-a34e6c301143
+				lineageTag: 965e87fc-4c4d-4dfd-9fdd-8f0f9ef82217
 			column 'plan'
 				dataType: string
 				sourceColumn: plan
 				summarizeBy: none
-				lineageTag: d91ed81b-635a-4109-8555-19aa5fc359ac
+				lineageTag: 4d4c82db-a369-4fea-8452-7b7f8e660627
 			column 'launch_date'
 				dataType: dateTime
 				sourceColumn: launch_date
 				summarizeBy: none
-				lineageTag: 4d78f752-71d0-4e90-918e-57c25cba8c0b
+				lineageTag: 314593ba-ac72-49c0-9a28-a7181a44d6a5
 				formatString: yyyy-MM-dd
 			column 'benchmark'
 				dataType: string
 				sourceColumn: benchmark
 				summarizeBy: none
-				lineageTag: 860c69ae-6f52-4441-aa54-02ccb42be80c
+				lineageTag: 014d20eb-ea5a-4f26-ac4d-be3785ce1ae5
 			column 'expense_ratio_pct'
 				dataType: double
 				sourceColumn: expense_ratio_pct
 				summarizeBy: none
-				lineageTag: 99d9ccf4-0f59-412d-9893-a0f658de394c
+				lineageTag: b555fc64-93bf-4880-b7ab-10fe6b48dc5a
 				formatString: 0.00
 			column 'exit_load_pct'
 				dataType: double
 				sourceColumn: exit_load_pct
 				summarizeBy: none
-				lineageTag: 51fd420b-35e6-4d08-aabf-7b7c01caf4bc
+				lineageTag: 6736bee8-3821-42a1-889b-aa7a24faa7ea
 				formatString: 0.00
 			column 'min_sip_amount'
 				dataType: int64
 				sourceColumn: min_sip_amount
 				summarizeBy: none
-				lineageTag: 49ff79d0-7222-4731-9fe7-a39ecd266b66
+				lineageTag: 6ea9618e-96a2-4d00-ba50-2c43c663e13f
 			column 'min_lumpsum_amount'
 				dataType: int64
 				sourceColumn: min_lumpsum_amount
 				summarizeBy: none
-				lineageTag: 4f8f80ec-6888-4908-911b-2fa0174e2b15
+				lineageTag: 54321ce6-e3a0-4d52-a12d-1628457f0dcd
 			column 'fund_manager'
 				dataType: string
 				sourceColumn: fund_manager
 				summarizeBy: none
-				lineageTag: 1a6d9c45-8cf1-44a8-8ae7-b9be6321eb73
+				lineageTag: 49c318c6-790f-4c49-a86c-343e017431c5
 			column 'risk_category'
 				dataType: string
 				sourceColumn: risk_category
 				summarizeBy: none
-				lineageTag: f0468bb4-336f-4d08-9c05-f8b60797fb44
+				lineageTag: cf0de9d9-2562-4989-877f-61d887a15d48
 			column 'sebi_category_code'
 				dataType: string
 				sourceColumn: sebi_category_code
 				summarizeBy: none
-				lineageTag: 5c24c43c-6e52-43f6-8a5e-a8777554a0a7
+				lineageTag: 5bd85c94-1f69-47ba-a4f1-ea7f93327266
 			partition DimFund = m
 				mode: import
 				source =
@@ -128,7 +128,7 @@ createOrReplace
 					in
 						Typed
 		table FactAUM
-			lineageTag: 129803eb-bf58-4a93-aa47-50fb44f25e80
+			lineageTag: d86395ca-0489-4d15-8610-658c6fba5603
 			measure 'Industry AUM (Brief)' = 81
 				formatString: 0.00
 			measure 'Industry Schemes (Brief)' = 1908
@@ -143,29 +143,29 @@ createOrReplace
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: 5ef05cb0-ab3d-4a4e-a0aa-6ea54428152a
+				lineageTag: 690252b9-cd05-45ab-8516-ba8b9912f6ca
 				formatString: yyyy-MM-dd
 			column 'fund_house'
 				dataType: string
 				sourceColumn: fund_house
 				summarizeBy: none
-				lineageTag: 51489a20-9e34-449d-9a43-b0e69d8da9c3
+				lineageTag: fc292193-2c48-4a2b-930a-259ad1b9a75b
 			column 'aum_lakh_crore'
 				dataType: double
 				sourceColumn: aum_lakh_crore
 				summarizeBy: none
-				lineageTag: f2be61b4-28ee-450f-9179-ae4daa94573b
+				lineageTag: e44f4b75-629b-4544-9433-f7f2475f3453
 				formatString: 0.00
 			column 'aum_crore'
 				dataType: int64
 				sourceColumn: aum_crore
 				summarizeBy: none
-				lineageTag: 7e99bebb-ea80-49dc-bae9-a86b2ec82598
+				lineageTag: cc5c97e2-0c14-429c-9d26-8fc457cb8e72
 			column 'num_schemes'
 				dataType: int64
 				sourceColumn: num_schemes
 				summarizeBy: none
-				lineageTag: 0fbdeddc-b269-4fe7-b65b-616a34266d4a
+				lineageTag: 05854d43-4b55-48ed-9fe1-68475cdfeb17
 			partition FactAUM = m
 				mode: import
 				source =
@@ -176,23 +176,23 @@ createOrReplace
 					in
 						Typed
 		table FactBenchmark
-			lineageTag: 2ecdac35-5a8b-498d-8273-cf79b0a92b34
+			lineageTag: b4c7420e-c34f-43d5-a543-f6b74a6c9d4a
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: c799ffb7-f2c4-4c14-987e-5a8d88f69aae
+				lineageTag: aa022c1a-0330-471f-9585-6d06a4933d68
 				formatString: yyyy-MM-dd
 			column 'index_name'
 				dataType: string
 				sourceColumn: index_name
 				summarizeBy: none
-				lineageTag: d6e16bb4-bcab-4361-875e-dc9eb8eaa4ac
+				lineageTag: 7c1410f5-5554-4521-9edd-52274c739fbb
 			column 'close_value'
 				dataType: double
 				sourceColumn: close_value
 				summarizeBy: none
-				lineageTag: 73738e59-f613-4f4f-8434-66ac71159553
+				lineageTag: 0701bcde-c8c6-470f-9115-cfb453452e1f
 				formatString: 0.00
 			partition FactBenchmark = m
 				mode: import
@@ -204,32 +204,32 @@ createOrReplace
 					in
 						Typed
 		table FactCategory
-			lineageTag: 8706b860-d6eb-4dbe-a8c9-a62af464319c
+			lineageTag: e534a6af-32d2-4b45-9511-f0024a2c841f
 			measure 'Net Inflow' = SUM(FactCategory[net_inflow_crore])
 				formatString: #,##0
-			measure 'FY25 Net Inflow' = CALCULATE([Net Inflow], DATESBETWEEN(DimDate[date], DATE(2024,4,1), DATE(2025,3,31)))
+			measure 'FY25 Net Inflow' = CALCULATE([Net Inflow], FILTER(ALL(DimDate), DimDate[date] >= DATE(2024,4,1) && DimDate[date] <= DATE(2025,3,31)))
 				formatString: #,##0
 			column 'month'
 				dataType: string
 				sourceColumn: month
 				summarizeBy: none
-				lineageTag: 14dd01b2-5e01-4a29-8bba-28cdf4a44718
+				lineageTag: 1b1fc218-38de-498c-8006-5291c39416c4
 			column 'category'
 				dataType: string
 				sourceColumn: category
 				summarizeBy: none
-				lineageTag: 1b0c3584-fe5d-47fb-84de-2a0d3de03b04
+				lineageTag: 7c662d1b-ea1b-4f92-80dc-effff31b6159
 			column 'net_inflow_crore'
 				dataType: double
 				sourceColumn: net_inflow_crore
 				summarizeBy: none
-				lineageTag: bb515181-c77f-4a60-88e2-583e08624d99
+				lineageTag: fa965d77-b945-42f4-a780-f42a1ce1f0b2
 				formatString: 0.00
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: c9010c21-7e95-41e3-b457-3d6794f886e6
+				lineageTag: 698559ec-d167-49ce-9138-c6932dcd587b
 				formatString: yyyy-MM-dd
 			partition FactCategory = m
 				mode: import
@@ -241,49 +241,49 @@ createOrReplace
 					in
 						Typed
 		table FactFolios
-			lineageTag: 86d8a6d1-9a30-4808-9802-2c5971ec8961
+			lineageTag: cf3ca0cb-bade-4010-9cd0-93353fd73f46
 			measure 'Latest Folios' = CALCULATE(SUM(FactFolios[total_folios_crore]), FactFolios[date] = MAX(FactFolios[date]))
 				formatString: 0.00
 			column 'month'
 				dataType: string
 				sourceColumn: month
 				summarizeBy: none
-				lineageTag: 5db84223-bfa7-4ad9-89ed-ff4142c2a037
+				lineageTag: db426f9c-2918-4716-b16c-1e481989ddfb
 			column 'total_folios_crore'
 				dataType: double
 				sourceColumn: total_folios_crore
 				summarizeBy: none
-				lineageTag: 5555fe03-9f06-40be-ae03-4680796de6ca
+				lineageTag: 64351fd0-b2cb-47be-a6c6-80b7478979a8
 				formatString: 0.00
 			column 'equity_folios_crore'
 				dataType: double
 				sourceColumn: equity_folios_crore
 				summarizeBy: none
-				lineageTag: e6efd7ea-7b32-4188-840d-462849c19211
+				lineageTag: 4e19bc26-8a74-4d92-a791-9a2aa83d09a4
 				formatString: 0.00
 			column 'debt_folios_crore'
 				dataType: double
 				sourceColumn: debt_folios_crore
 				summarizeBy: none
-				lineageTag: 5162fda6-748f-49a5-926d-84cdcc047469
+				lineageTag: f320e3be-dc97-4d5b-baa8-0c5b35c1e82b
 				formatString: 0.00
 			column 'hybrid_folios_crore'
 				dataType: double
 				sourceColumn: hybrid_folios_crore
 				summarizeBy: none
-				lineageTag: 5d92cc11-3572-4d12-92b0-71dc94ff3f8b
+				lineageTag: bdf6a1f4-f8f8-41c8-b862-c4c95cce5730
 				formatString: 0.00
 			column 'others_folios_crore'
 				dataType: double
 				sourceColumn: others_folios_crore
 				summarizeBy: none
-				lineageTag: d0b6592c-c95a-4ad4-a84e-79bf115a3261
+				lineageTag: ce3bd3c6-391d-41f0-8d79-b1e7dc1e4a88
 				formatString: 0.00
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: e9bfd3ff-56e8-4857-b5f9-b0df4146d49d
+				lineageTag: ecd30256-056a-4236-880b-3f513f8528ce
 				formatString: yyyy-MM-dd
 			partition FactFolios = m
 				mode: import
@@ -295,56 +295,56 @@ createOrReplace
 					in
 						Typed
 		table FactHoldings
-			lineageTag: 3421161b-07db-4a78-aa1f-583720a88521
+			lineageTag: 5c0ea72e-4035-44ee-a4b4-6e1503aef366
 			column 'amfi_code'
 				dataType: int64
 				sourceColumn: amfi_code
 				summarizeBy: none
-				lineageTag: 66bddb0d-18bc-4ff2-9d43-a2ade5f4b0a5
+				lineageTag: d7bd2931-aa5a-47cd-836a-1ec973fe4ce8
 			column 'stock_symbol'
 				dataType: string
 				sourceColumn: stock_symbol
 				summarizeBy: none
-				lineageTag: 89c89664-28b1-4ecb-9dae-6dd1eb580d9b
+				lineageTag: cf41065b-8516-4b69-9d4d-0bfeca33a2f7
 			column 'stock_name'
 				dataType: string
 				sourceColumn: stock_name
 				summarizeBy: none
-				lineageTag: f2173b89-b243-4f4c-8aa0-69ce438951d0
+				lineageTag: d623dc78-aa88-4beb-a51e-000f2fa42231
 			column 'sector'
 				dataType: string
 				sourceColumn: sector
 				summarizeBy: none
-				lineageTag: 2579dd09-5b37-42e3-ac2d-e66927b70106
+				lineageTag: 7606f017-bd16-4174-ada4-830fe9ef9f20
 			column 'weight_pct'
 				dataType: double
 				sourceColumn: weight_pct
 				summarizeBy: none
-				lineageTag: eefa033c-2a16-4b6b-a820-7df62013d8a4
+				lineageTag: 53459b95-f7a7-46b8-9c23-7de375181445
 				formatString: 0.00
 			column 'market_value_cr'
 				dataType: double
 				sourceColumn: market_value_cr
 				summarizeBy: none
-				lineageTag: 1b52d92f-c289-4b0b-a0f1-0b1bede5cd44
+				lineageTag: d09932b0-21c7-4be5-9970-9b5435c0b411
 				formatString: 0.00
 			column 'current_price_inr'
 				dataType: double
 				sourceColumn: current_price_inr
 				summarizeBy: none
-				lineageTag: 4791ae07-ae19-41f4-b80f-0d1af6cdf78b
+				lineageTag: 9e45c80b-4590-4860-8366-40ebb231a606
 				formatString: 0.00
 			column 'portfolio_date'
 				dataType: dateTime
 				sourceColumn: portfolio_date
 				summarizeBy: none
-				lineageTag: 1669ea72-3d17-4b67-8443-6272896cd85c
+				lineageTag: 99d3898b-5d6a-4357-a4b8-c12d780c9bb1
 				formatString: yyyy-MM-dd
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: e031f5aa-f5ee-4912-8b64-75a173a4010e
+				lineageTag: 56bc0f06-7235-43e8-b107-ea61d49fccba
 				formatString: yyyy-MM-dd
 			partition FactHoldings = m
 				mode: import
@@ -356,7 +356,7 @@ createOrReplace
 					in
 						Typed
 		table FactNAV
-			lineageTag: d10e8481-33b8-406e-820c-da2ddfa2eaa5
+			lineageTag: 2b7498d9-6ef8-47da-9954-38f086bf4b63
 			measure 'Fund NAV Indexed' = AVERAGE(FactNAV[nav_indexed])
 				formatString: 0.00
 			measure 'Benchmark Indexed' = AVERAGE(FactNAV[nifty50_indexed])
@@ -365,35 +365,35 @@ createOrReplace
 				dataType: int64
 				sourceColumn: amfi_code
 				summarizeBy: none
-				lineageTag: c62a878e-40a0-4953-9eed-cf6f11fb384d
+				lineageTag: 4480a0c1-3388-4584-907b-ce5744fffe39
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: d261b34a-56de-42e7-8cd6-833d5e93044e
+				lineageTag: 9094f72f-32f2-4741-8002-7d0c42455bb8
 				formatString: yyyy-MM-dd
 			column 'nav'
 				dataType: double
 				sourceColumn: nav
 				summarizeBy: none
-				lineageTag: 85e865d0-ed8e-4166-a882-34927f356722
+				lineageTag: bc002934-13fd-4c17-a9cb-0bd76f30bca9
 				formatString: 0.00
 			column 'is_forward_filled'
 				dataType: int64
 				sourceColumn: is_forward_filled
 				summarizeBy: none
-				lineageTag: 48183347-c83a-47f2-a205-78016a41e70b
+				lineageTag: fb77bfed-b601-4bf2-83d7-20c0c628619f
 			column 'nav_indexed'
 				dataType: double
 				sourceColumn: nav_indexed
 				summarizeBy: none
-				lineageTag: 0fcdb538-cf85-4b0c-9a10-e29363511156
+				lineageTag: a8b419fb-efe7-4217-acb0-c341ab8cd6ad
 				formatString: 0.00
 			column 'nifty50_indexed'
 				dataType: double
 				sourceColumn: nifty50_indexed
 				summarizeBy: none
-				lineageTag: bfca35b6-94bb-428a-b6a7-495077540c24
+				lineageTag: e29d944e-6469-4169-a2b7-e33e54925bf7
 				formatString: 0.00
 			partition FactNAV = m
 				mode: import
@@ -405,10 +405,10 @@ createOrReplace
 					in
 						Typed
 		table FactPerformance
-			lineageTag: 9a83da87-98f8-4d8a-8b48-f7aa9545165c
-			measure 'Fund Return 3Y' = AVERAGE(FactPerformance[return_3yr_pct])
+			lineageTag: 8a00c100-9845-45bb-b42e-8248de327247
+			measure 'Fund Return 3Y' = AVERAGE(FactPerformance[calc_cagr_3yr_pct])
 				formatString: 0.00
-			measure 'Fund Risk' = AVERAGE(FactPerformance[std_dev_ann_pct])
+			measure 'Fund Risk' = AVERAGE(FactPerformance[calc_annualised_volatility_pct])
 				formatString: 0.00
 			measure 'Fund AUM' = SUM(FactPerformance[aum_crore])
 				formatString: #,##0
@@ -418,323 +418,323 @@ createOrReplace
 				dataType: int64
 				sourceColumn: amfi_code
 				summarizeBy: none
-				lineageTag: e0a746b9-d890-4ab1-8f35-1d3cbfbc19c1
+				lineageTag: ad64cb48-f007-4de6-822e-ee61928fbf45
 			column 'scheme_name'
 				dataType: string
 				sourceColumn: scheme_name
 				summarizeBy: none
-				lineageTag: 1969627c-0493-4b90-8fe2-888d7c8a3136
+				lineageTag: 50ecb9ed-f5ce-4c60-a34c-61f549402a71
 			column 'fund_house'
 				dataType: string
 				sourceColumn: fund_house
 				summarizeBy: none
-				lineageTag: 7111b31e-8e05-4e6f-98d4-5099718db31e
+				lineageTag: bf581fc4-07a7-41e4-88e1-756739a6ef3e
 			column 'category'
 				dataType: string
 				sourceColumn: category
 				summarizeBy: none
-				lineageTag: e2ca6838-32bf-480d-8610-8166c1718e2f
+				lineageTag: 00745b7c-5476-47db-b428-c3330a3b0b49
 			column 'plan'
 				dataType: string
 				sourceColumn: plan
 				summarizeBy: none
-				lineageTag: 1a668b49-28fc-4d2b-a925-cbbf673c59b5
+				lineageTag: 9f4f99b0-752c-4bef-92e1-91938d3a1ca5
 			column 'return_1yr_pct'
 				dataType: double
 				sourceColumn: return_1yr_pct
 				summarizeBy: none
-				lineageTag: 9e699eb3-fc45-4e8f-a9a5-b1552e8eda60
+				lineageTag: fe52e1cd-bc1a-4823-b0a6-e96b2e1b5ea7
 				formatString: 0.00
 			column 'return_3yr_pct'
 				dataType: double
 				sourceColumn: return_3yr_pct
 				summarizeBy: none
-				lineageTag: 2abfb63e-1968-4158-8bf4-6d8010467d3e
+				lineageTag: 6baa84f8-13e3-4e19-bb07-6e8e1cd5d361
 				formatString: 0.00
 			column 'return_5yr_pct'
 				dataType: double
 				sourceColumn: return_5yr_pct
 				summarizeBy: none
-				lineageTag: 0f3ef485-9eaf-4774-af73-f28d39608bcb
+				lineageTag: c19a1cba-7fac-4787-a17b-fbbe6238a56d
 				formatString: 0.00
 			column 'benchmark_3yr_pct'
 				dataType: double
 				sourceColumn: benchmark_3yr_pct
 				summarizeBy: none
-				lineageTag: 861d1117-f21b-4b31-b033-4a1b9845c140
+				lineageTag: db7e4f33-91dc-44ef-846a-fa2c3a0860e0
 				formatString: 0.00
 			column 'alpha'
 				dataType: double
 				sourceColumn: alpha
 				summarizeBy: none
-				lineageTag: 563a70f0-98f1-44ce-8704-1dcd30b0555e
+				lineageTag: 005df558-bfeb-4136-bb8f-bc7f96fe4d93
 				formatString: 0.00
 			column 'beta'
 				dataType: double
 				sourceColumn: beta
 				summarizeBy: none
-				lineageTag: 2ca9ae98-0fc3-4397-9f0f-f63d9d552603
+				lineageTag: cda23eff-018e-4af5-8c71-a6a33a190807
 				formatString: 0.00
 			column 'sharpe_ratio'
 				dataType: double
 				sourceColumn: sharpe_ratio
 				summarizeBy: none
-				lineageTag: 805647dc-4454-4720-8fb0-e4e1e65705c2
+				lineageTag: 4ebe9f3f-8c94-4ec7-8d38-2df6255114a5
 				formatString: 0.00
 			column 'sortino_ratio'
 				dataType: double
 				sourceColumn: sortino_ratio
 				summarizeBy: none
-				lineageTag: 95ed90a6-6f9c-406f-a0d3-4068fb53eb55
+				lineageTag: c7167e7e-712b-41d5-8f79-866c0a73dacb
 				formatString: 0.00
 			column 'std_dev_ann_pct'
 				dataType: double
 				sourceColumn: std_dev_ann_pct
 				summarizeBy: none
-				lineageTag: 275da508-babd-4217-b1a5-79a0eeec847e
+				lineageTag: 299d2939-26d7-4e4e-ae6b-4254e226ee05
 				formatString: 0.00
 			column 'max_drawdown_pct'
 				dataType: double
 				sourceColumn: max_drawdown_pct
 				summarizeBy: none
-				lineageTag: 5509259a-5efc-47a3-b488-da2aa3b1a934
+				lineageTag: a528795b-a886-46f3-a676-a9fc2f41059e
 				formatString: 0.00
 			column 'aum_crore'
 				dataType: int64
 				sourceColumn: aum_crore
 				summarizeBy: none
-				lineageTag: a8d187ce-4971-4a2d-93fb-e1308666f3d9
+				lineageTag: a9ec2fc1-20ba-47a0-8858-7e3c4d0b5119
 			column 'expense_ratio_pct'
 				dataType: double
 				sourceColumn: expense_ratio_pct
 				summarizeBy: none
-				lineageTag: 5bc45d7b-51f1-487e-bc07-7dcb1fb9ce4c
+				lineageTag: b16c8439-ffe6-4fb7-af1d-fd61718efa7d
 				formatString: 0.00
 			column 'morningstar_rating'
 				dataType: int64
 				sourceColumn: morningstar_rating
 				summarizeBy: none
-				lineageTag: 3e5051eb-5c36-4b61-9342-b5b41a2dd767
+				lineageTag: 65082ecf-eaef-4c75-afd3-4d2ec1dd85d2
 			column 'risk_grade'
 				dataType: string
 				sourceColumn: risk_grade
 				summarizeBy: none
-				lineageTag: 33f8d108-8ac8-4b36-96e0-430e1304b3d9
+				lineageTag: d1aa8610-93d2-4ebe-974a-f5dedc4ad7c2
 			column 'anomaly_flags'
 				dataType: double
 				sourceColumn: anomaly_flags
 				summarizeBy: none
-				lineageTag: 5349327d-228a-43f2-84e1-059e05958e33
+				lineageTag: 0c9dc6d7-972c-4a76-b59b-8e5bec4395c4
 				formatString: 0.00
 			column 'has_anomaly'
 				dataType: int64
 				sourceColumn: has_anomaly
 				summarizeBy: none
-				lineageTag: eb8908f0-bad8-4bd9-ace7-fa648ed82485
+				lineageTag: c75958a4-5d09-464c-8506-2fa3b3e3a4fe
 			column 'calc_overall_rank'
 				dataType: int64
 				sourceColumn: calc_overall_rank
 				summarizeBy: none
-				lineageTag: 4890bda2-bcd3-4132-b531-6fd5654eff55
+				lineageTag: a4e3a37f-9ad6-4781-96e8-b78a5bb5daf5
 			column 'calc_scheme_name'
 				dataType: string
 				sourceColumn: calc_scheme_name
 				summarizeBy: none
-				lineageTag: 0b0cf787-b1b3-46da-ac6f-c0b948be6edf
+				lineageTag: 165af79c-d3cd-415c-bfe4-0d9c71f6bec8
 			column 'calc_fund_house'
 				dataType: string
 				sourceColumn: calc_fund_house
 				summarizeBy: none
-				lineageTag: 324f3e6b-43e2-4cba-9b6e-e931eb85a1fb
+				lineageTag: 953ae480-ee2d-4602-98f1-003e2f7d1ab8
 			column 'calc_category'
 				dataType: string
 				sourceColumn: calc_category
 				summarizeBy: none
-				lineageTag: 040b7f88-f019-4e62-ad4c-80fb370dc1d0
+				lineageTag: 6ea774e1-b5c6-4597-9864-25f2dc9d4ff2
 			column 'calc_plan'
 				dataType: string
 				sourceColumn: calc_plan
 				summarizeBy: none
-				lineageTag: 4402cf34-8e9e-4d2e-accb-fb8050ff610a
+				lineageTag: f2ab5f89-f3a9-4d56-8ae3-7667f02e4c21
 			column 'calc_expense_ratio_pct'
 				dataType: double
 				sourceColumn: calc_expense_ratio_pct
 				summarizeBy: none
-				lineageTag: e9fb6d05-ccfb-4ef6-bd59-099e981261b3
+				lineageTag: 72ec94ae-c0b8-4732-a98b-77d14f4ca957
 				formatString: 0.00
 			column 'calc_cagr_1yr_pct'
 				dataType: double
 				sourceColumn: calc_cagr_1yr_pct
 				summarizeBy: none
-				lineageTag: 37d6fa72-2c86-4785-97d2-a29cc91f812b
+				lineageTag: 425ee832-a448-4e30-893e-511aeb584db1
 				formatString: 0.00
 			column 'calc_cagr_3yr_pct'
 				dataType: double
 				sourceColumn: calc_cagr_3yr_pct
 				summarizeBy: none
-				lineageTag: df35d295-3b16-46f7-8416-e5af49ea814b
+				lineageTag: 1d4366d1-9719-410a-8c8f-aa613c787adb
 				formatString: 0.00
 			column 'calc_cagr_5yr_pct'
 				dataType: double
 				sourceColumn: calc_cagr_5yr_pct
 				summarizeBy: none
-				lineageTag: abc36ca0-a19a-4aef-b8be-292904f3c2c1
+				lineageTag: 146b781f-cdaf-4839-841d-992ceaa623c3
 				formatString: 0.00
 			column 'calc_reported_5yr_return_pct'
 				dataType: double
 				sourceColumn: calc_reported_5yr_return_pct
 				summarizeBy: none
-				lineageTag: ad028655-e159-4ef2-ae17-47abbb9d42bf
+				lineageTag: e7ef730d-446f-4430-835c-d6b9c8d3f416
 				formatString: 0.00
 			column 'calc_mean_daily_return_pct'
 				dataType: double
 				sourceColumn: calc_mean_daily_return_pct
 				summarizeBy: none
-				lineageTag: a9024d61-9f53-419e-ba75-8cf2e67754d0
+				lineageTag: 25d4b030-be43-4fbc-b07b-42ecd5626438
 				formatString: 0.00
 			column 'calc_annualised_volatility_pct'
 				dataType: double
 				sourceColumn: calc_annualised_volatility_pct
 				summarizeBy: none
-				lineageTag: b6d25175-6212-4687-9b54-189789a35577
+				lineageTag: aa454133-acf6-4d62-affd-e77ad470be04
 				formatString: 0.00
 			column 'calc_sharpe_ratio'
 				dataType: double
 				sourceColumn: calc_sharpe_ratio
 				summarizeBy: none
-				lineageTag: c67d234a-bd88-44e6-884c-6cfdb59eba59
+				lineageTag: 8b561390-cfc1-4b35-ba1e-3e3d136e05f7
 				formatString: 0.00
 			column 'calc_sortino_ratio'
 				dataType: double
 				sourceColumn: calc_sortino_ratio
 				summarizeBy: none
-				lineageTag: 16c7d781-a069-475a-860a-0df1ad16b520
+				lineageTag: c7883038-06af-446a-aee4-ec8a1edebbc8
 				formatString: 0.00
 			column 'calc_negative_return_days'
 				dataType: int64
 				sourceColumn: calc_negative_return_days
 				summarizeBy: none
-				lineageTag: 1fbeeadd-eb46-4fc1-bd5b-24537b27476e
+				lineageTag: c58c697f-9e89-472a-828d-5bdd71ee5b36
 			column 'calc_sharpe_rank'
 				dataType: int64
 				sourceColumn: calc_sharpe_rank
 				summarizeBy: none
-				lineageTag: 265e90e4-433f-4eb7-943f-a037d363b5ca
+				lineageTag: 6d9ea0f9-de28-4bd4-81c5-aaabe5927247
 			column 'calc_sortino_rank'
 				dataType: int64
 				sourceColumn: calc_sortino_rank
 				summarizeBy: none
-				lineageTag: 40e77146-063c-4075-a477-3c467810db33
+				lineageTag: 84ba701c-991b-4bb7-a1e8-1281d63a6105
 			column 'calc_benchmark'
 				dataType: string
 				sourceColumn: calc_benchmark
 				summarizeBy: none
-				lineageTag: dd00eaa2-d490-4e92-af89-3e5bbeb53c11
+				lineageTag: 8dc20d93-094c-477a-9196-f9c221e95549
 			column 'calc_alpha_daily'
 				dataType: double
 				sourceColumn: calc_alpha_daily
 				summarizeBy: none
-				lineageTag: fd011baa-8294-4501-ba81-89a5c87305bb
+				lineageTag: 7a732b8e-1e72-4f8a-8707-91232408cdbb
 				formatString: 0.00
 			column 'calc_alpha_annualised_pct'
 				dataType: double
 				sourceColumn: calc_alpha_annualised_pct
 				summarizeBy: none
-				lineageTag: 84b7ce10-19e9-425b-a66b-7993dd949828
+				lineageTag: ae2f18f2-8103-4df8-8f19-f8f00c21727e
 				formatString: 0.00
 			column 'calc_beta'
 				dataType: double
 				sourceColumn: calc_beta
 				summarizeBy: none
-				lineageTag: 0002bdc0-7032-4be9-a6d6-84a1fe3e4c60
+				lineageTag: 950a2a46-77ee-4865-a579-75faba6892f7
 				formatString: 0.00
 			column 'calc_r_squared'
 				dataType: double
 				sourceColumn: calc_r_squared
 				summarizeBy: none
-				lineageTag: 072377cf-941d-4865-a82d-3b56d95fe444
+				lineageTag: 678b05ef-c1af-4486-8a65-377da708c48f
 				formatString: 0.00
 			column 'calc_p_value'
 				dataType: double
 				sourceColumn: calc_p_value
 				summarizeBy: none
-				lineageTag: a01f02f4-a029-47fa-b375-cad25e5195b4
+				lineageTag: 808f430d-959d-4304-8aef-6d98cf35cfa7
 				formatString: 0.00
 			column 'calc_observations'
 				dataType: int64
 				sourceColumn: calc_observations
 				summarizeBy: none
-				lineageTag: 8d4ac522-3bf3-4e42-b695-b9cd8e4ac0ea
+				lineageTag: 7a5e00ea-8f4a-480b-bfe5-624332c66ded
 			column 'calc_max_drawdown_pct'
 				dataType: double
 				sourceColumn: calc_max_drawdown_pct
 				summarizeBy: none
-				lineageTag: b580ee1a-66c8-4610-b8a4-1e6ef0180090
+				lineageTag: 1b3ef73b-0109-45cb-a042-512528f6a156
 				formatString: 0.00
 			column 'calc_drawdown_peak_date'
 				dataType: dateTime
 				sourceColumn: calc_drawdown_peak_date
 				summarizeBy: none
-				lineageTag: be37b935-4761-4c72-9c4e-5fefe5479412
+				lineageTag: de328dfc-16ba-4368-861b-a1819f45b6d1
 				formatString: yyyy-MM-dd
 			column 'calc_drawdown_trough_date'
 				dataType: dateTime
 				sourceColumn: calc_drawdown_trough_date
 				summarizeBy: none
-				lineageTag: 915bcd03-1561-4853-be74-326263f000cf
+				lineageTag: 16be0d1a-e1c4-4b43-b89b-d5b6f46a5b9b
 				formatString: yyyy-MM-dd
 			column 'calc_drawdown_duration_days'
 				dataType: int64
 				sourceColumn: calc_drawdown_duration_days
 				summarizeBy: none
-				lineageTag: 33fec78a-9648-4e46-8ae0-bf86e4b15f8e
+				lineageTag: 46290241-c81a-4418-b3da-010340bdf02f
 			column 'calc_return_score'
 				dataType: double
 				sourceColumn: calc_return_score
 				summarizeBy: none
-				lineageTag: 66d4cf38-5bc3-4b39-aacf-1036d768c90d
+				lineageTag: 345bfeac-5fda-4016-90f3-8a69913f7ce3
 				formatString: 0.00
 			column 'calc_sharpe_score'
 				dataType: double
 				sourceColumn: calc_sharpe_score
 				summarizeBy: none
-				lineageTag: df55ef0d-5e9a-4729-9c5f-2273255082b8
+				lineageTag: ad625f43-556c-47dc-a7cf-b3425bf91894
 				formatString: 0.00
 			column 'calc_alpha_score'
 				dataType: double
 				sourceColumn: calc_alpha_score
 				summarizeBy: none
-				lineageTag: 1b60747d-1f51-4325-9a2c-b9cbdb5a29ef
+				lineageTag: 3e3a41c0-ed40-47f3-80d8-58f718c5b7f9
 				formatString: 0.00
 			column 'calc_expense_score'
 				dataType: double
 				sourceColumn: calc_expense_score
 				summarizeBy: none
-				lineageTag: 4eaef314-c02c-49cc-b03e-29c19c6363f7
+				lineageTag: 0c4d5327-9331-4c9d-8348-eaad817202e9
 				formatString: 0.00
 			column 'calc_drawdown_score'
 				dataType: double
 				sourceColumn: calc_drawdown_score
 				summarizeBy: none
-				lineageTag: cbe4bd15-fd8b-48a8-b3a7-ccc2bf49cddb
+				lineageTag: 8e33a75b-1a37-4e29-b84d-15f3c0f2d4cc
 				formatString: 0.00
 			column 'calc_fund_score'
 				dataType: double
 				sourceColumn: calc_fund_score
 				summarizeBy: none
-				lineageTag: beb100eb-615d-4a46-9ef1-a9024d7de717
+				lineageTag: 19cdba66-e4c5-4433-b90b-7da633132596
 				formatString: 0.00
 			column 'calc_tracking_error_nifty50_pct'
 				dataType: double
 				sourceColumn: calc_tracking_error_nifty50_pct
 				summarizeBy: none
-				lineageTag: bffc36b1-0d01-4321-9826-f6c0891b5bf0
+				lineageTag: 57ff8590-2baf-4929-b591-538f0ca6aff9
 				formatString: 0.00
 			column 'calc_tracking_error_nifty100_pct'
 				dataType: double
 				sourceColumn: calc_tracking_error_nifty100_pct
 				summarizeBy: none
-				lineageTag: c0556c95-e6ff-42bd-8130-29dd55359c0c
+				lineageTag: b6f7d122-e927-44d3-8749-7e6d2f4af4c6
 				formatString: 0.00
 			partition FactPerformance = m
 				mode: import
@@ -746,7 +746,7 @@ createOrReplace
 					in
 						Typed
 		table FactSIP
-			lineageTag: db34a9ba-5e94-42ef-86f0-b7cd5317db94
+			lineageTag: b70244c9-d092-4035-b60c-a45f6ee23470
 			measure 'SIP Inflow' = SUM(FactSIP[sip_inflow_crore])
 				formatString: #,##0
 			measure 'Latest SIP Inflow' = CALCULATE([SIP Inflow], FactSIP[date] = MAX(FactSIP[date]))
@@ -757,47 +757,47 @@ createOrReplace
 				dataType: string
 				sourceColumn: month
 				summarizeBy: none
-				lineageTag: 0da88328-4dc3-4e00-8e5d-072e68d4d175
+				lineageTag: 58cca88e-06ef-46a3-895e-068c31edc7d3
 			column 'sip_inflow_crore'
 				dataType: int64
 				sourceColumn: sip_inflow_crore
 				summarizeBy: none
-				lineageTag: 78effca4-3b92-408a-a63e-482c96a167c5
+				lineageTag: c4ac0537-84f1-4329-aa5d-4d1a44b9648d
 			column 'active_sip_accounts_crore'
 				dataType: double
 				sourceColumn: active_sip_accounts_crore
 				summarizeBy: none
-				lineageTag: 701d5016-2189-4b3f-8f4c-821a9705cedf
+				lineageTag: 406d3fea-576c-4389-a736-61359a12ad52
 				formatString: 0.00
 			column 'new_sip_accounts_lakh'
 				dataType: double
 				sourceColumn: new_sip_accounts_lakh
 				summarizeBy: none
-				lineageTag: ae898602-11db-4209-a873-969a6926ffe8
+				lineageTag: 35fbdd91-cd94-41bf-9c39-7fcb0f419273
 				formatString: 0.00
 			column 'sip_aum_lakh_crore'
 				dataType: double
 				sourceColumn: sip_aum_lakh_crore
 				summarizeBy: none
-				lineageTag: 40c4fa90-d697-4395-b02d-73e22a135131
+				lineageTag: 5cac835c-c882-4e5f-9720-db60233aa4b1
 				formatString: 0.00
 			column 'yoy_growth_pct'
 				dataType: double
 				sourceColumn: yoy_growth_pct
 				summarizeBy: none
-				lineageTag: bc1c9722-c263-42ec-8193-f62a563ceab3
+				lineageTag: 5deea08f-f30b-40d0-862a-bffb693a4149
 				formatString: 0.00
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: 7e4007f7-247e-4032-9238-b340a053dae2
+				lineageTag: cf71f91e-36a6-41ed-84c8-ccef9a06f5b2
 				formatString: yyyy-MM-dd
 			column 'nifty50_month_end'
 				dataType: double
 				sourceColumn: nifty50_month_end
 				summarizeBy: none
-				lineageTag: 2baa0cd8-015d-4574-9dcb-51e2a3dfaf49
+				lineageTag: c66812b6-6e6a-447d-b4a2-69550b14569f
 				formatString: 0.00
 			partition FactSIP = m
 				mode: import
@@ -809,7 +809,7 @@ createOrReplace
 					in
 						Typed
 		table FactTransactions
-			lineageTag: dd6172ab-eb4f-4026-851c-6be3b9ae91e4
+			lineageTag: e1f40113-b41e-48fc-9575-a5be2d90c412
 			measure 'Transaction Amount' = SUM(FactTransactions[amount_inr])
 				formatString: #,##0
 			measure 'Transaction Amount Cr' = DIVIDE([Transaction Amount],10000000)
@@ -824,74 +824,74 @@ createOrReplace
 				dataType: string
 				sourceColumn: investor_id
 				summarizeBy: none
-				lineageTag: 6b098bfb-2178-4a10-a970-b6792c7b8114
+				lineageTag: 6839a955-b91c-478d-9979-7cc76e712b6d
 			column 'transaction_date'
 				dataType: dateTime
 				sourceColumn: transaction_date
 				summarizeBy: none
-				lineageTag: 2e96ad92-bc08-4676-8523-b8df239fb573
+				lineageTag: 0bd15c8d-033a-429b-b27e-2b0fe5638303
 				formatString: yyyy-MM-dd
 			column 'amfi_code'
 				dataType: int64
 				sourceColumn: amfi_code
 				summarizeBy: none
-				lineageTag: 51040b46-8b58-42d0-bb4b-65023487bb3f
+				lineageTag: 375b37c0-33b4-4451-ba68-d34e75d38f18
 			column 'transaction_type'
 				dataType: string
 				sourceColumn: transaction_type
 				summarizeBy: none
-				lineageTag: 250f456d-d7b7-4088-b66c-1982ae41b775
+				lineageTag: 37545e80-3250-412a-b95d-1d5ad1af795d
 			column 'amount_inr'
 				dataType: int64
 				sourceColumn: amount_inr
 				summarizeBy: none
-				lineageTag: 24140721-571b-4952-838c-6d1cb78f695c
+				lineageTag: c80ebbec-bb8d-4c4a-98e3-e90efb61446e
 			column 'state'
 				dataType: string
 				sourceColumn: state
 				summarizeBy: none
-				lineageTag: c655be70-0811-4494-a339-484cf54d98ee
+				lineageTag: dfbd8112-e15b-4a59-8cff-33ab5344ca37
 			column 'city'
 				dataType: string
 				sourceColumn: city
 				summarizeBy: none
-				lineageTag: b6e5428a-f495-46d8-8581-a76064800c3d
+				lineageTag: 1559e064-67af-4623-9105-12c599ac4645
 			column 'city_tier'
 				dataType: string
 				sourceColumn: city_tier
 				summarizeBy: none
-				lineageTag: 536e8e1f-4096-4810-bfd1-fb531d334b70
+				lineageTag: 4dbe2f27-9c0c-45f3-a414-b7a52d8c976d
 			column 'age_group'
 				dataType: string
 				sourceColumn: age_group
 				summarizeBy: none
-				lineageTag: 7e193e4a-8f07-4edd-b2c9-e55a160cab7d
+				lineageTag: 9fade913-7a93-4f6d-89bf-c66a8223d5b1
 			column 'gender'
 				dataType: string
 				sourceColumn: gender
 				summarizeBy: none
-				lineageTag: 32af225d-d83a-4522-a79c-3c99e4781c3b
+				lineageTag: 3bf830bc-205a-4d6c-af7e-7f4980e5b62f
 			column 'annual_income_lakh'
 				dataType: double
 				sourceColumn: annual_income_lakh
 				summarizeBy: none
-				lineageTag: 21805d7b-430f-4ffb-9b46-8f4e3c4d8196
+				lineageTag: 358107f9-070d-4e83-9a7a-6f4cec581783
 				formatString: 0.00
 			column 'payment_mode'
 				dataType: string
 				sourceColumn: payment_mode
 				summarizeBy: none
-				lineageTag: dbacc356-c469-49e7-a512-c880414df30f
+				lineageTag: ac3a267b-94cd-4010-ae46-6502651127c7
 			column 'kyc_status'
 				dataType: string
 				sourceColumn: kyc_status
 				summarizeBy: none
-				lineageTag: 2e0008b0-e867-4e6c-8bfa-e8e48a3c4416
+				lineageTag: ae31d8fc-6a8c-426d-944b-a1479251d348
 			column 'date'
 				dataType: dateTime
 				sourceColumn: date
 				summarizeBy: none
-				lineageTag: f5fc64f6-23bc-4220-980a-88beed7de6ef
+				lineageTag: fe30742c-58d5-4623-b7f2-465d4fd2458c
 				formatString: yyyy-MM-dd
 			partition FactTransactions = m
 				mode: import
@@ -902,39 +902,39 @@ createOrReplace
 						Typed = Table.TransformColumnTypes(Headers, {{"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", Int64.Type}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}, {"date", type date}}, "en-US")
 					in
 						Typed
-		relationship 445f191c-101e-46e9-b760-b7c647f84188
+		relationship 8a965393-f2cb-4c10-a9be-e26c7ff77e9a
 			fromColumn: FactNAV.amfi_code
 			toColumn: DimFund.amfi_code
-		relationship 88639779-8f82-43e6-8852-6bbae1ac7cf6
+		relationship a469c71e-275b-4971-a121-c11bcccc8006
 			fromColumn: FactPerformance.amfi_code
 			toColumn: DimFund.amfi_code
-		relationship 8744dc63-a44e-4153-837b-afd36c0776c1
+		relationship 31a896e5-dcf5-49a9-be3f-31639bd8f6e3
 			fromColumn: FactTransactions.amfi_code
 			toColumn: DimFund.amfi_code
-		relationship b1fe39fb-7dbd-4b57-a68b-11c6ebe2e4b4
+		relationship 115f6b73-a6a2-4288-8acf-78f58e08e828
 			fromColumn: FactHoldings.amfi_code
 			toColumn: DimFund.amfi_code
-		relationship 001ed001-67a5-4d0c-adc1-32618e78122d
+		relationship 52af82bf-7663-4bbe-8ae0-ee1299aa13a2
 			fromColumn: FactNAV.date
 			toColumn: DimDate.date
-		relationship 71d32cc3-2c13-42c2-858e-5c8663317539
+		relationship 2ab3706f-5193-4b45-bed1-aea2b8ed0752
 			fromColumn: FactAUM.date
 			toColumn: DimDate.date
-		relationship 68e94e8e-0c0a-46ca-8d4c-ad7e86247bfd
+		relationship 89e6fe31-a277-427b-8aac-549818010fd6
 			fromColumn: FactSIP.date
 			toColumn: DimDate.date
-		relationship d4b6db60-a797-4659-a85a-bf32f0c73f62
+		relationship 5ef7fe1b-efd6-452a-a255-39514391d2d9
 			fromColumn: FactCategory.date
 			toColumn: DimDate.date
-		relationship 3884a9fb-f739-48b1-80df-d8b54af161d1
+		relationship ed5da874-57d0-4573-a584-8c2dad5267ba
 			fromColumn: FactFolios.date
 			toColumn: DimDate.date
-		relationship 19346033-fe15-4021-b8e4-eb4b600a89bb
+		relationship 894ba50f-648f-4d42-8bd7-ff2dd08956d4
 			fromColumn: FactTransactions.date
 			toColumn: DimDate.date
-		relationship 1580b6c6-ad38-4b1e-ae25-00a03af52f85
+		relationship 43b38f1d-39f2-429d-a30a-8ec366b040b6
 			fromColumn: FactHoldings.date
 			toColumn: DimDate.date
-		relationship d6decc55-9fe4-4ed7-80cf-93ac17cd92c3
+		relationship 3746d7ff-098a-4837-96d4-57872b337668
 			fromColumn: FactBenchmark.date
 			toColumn: DimDate.date

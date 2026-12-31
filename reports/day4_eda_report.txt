@@ -1,4 +1,4 @@
-EDA_Analysis.ipynb
+03_eda_analysis.ipynb
 EDA checks PASS | 17 PNG charts | 10 findings
 
 1. The supplied NIFTY50 gained 16.13% in 2023 and recorded a -24.47% within-2024 drawdown (13 Marâ€“31 Oct 2024); individual NAV patterns differ (Charts 01â€“02).

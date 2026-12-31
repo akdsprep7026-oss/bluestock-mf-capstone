@@ -3,7 +3,7 @@ from pathlib import Path
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT / "notebooks" / "Performance_Analytics.ipynb"
+NOTEBOOK = ROOT / "notebooks" / "04_performance_analytics.ipynb"
 
 NOTEBOOK.parent.mkdir(parents=True, exist_ok=True)
 
@@ -133,10 +133,12 @@ nav.to_csv(DATA / "daily_returns.csv", index=False)
 md("""
 ## 3. Compound Annual Growth Rate (CAGR)
 
-CAGR = (Ending NAV / Starting NAV) raised to the power of 1/n, minus 1.
+CAGR = (Ending NAV / Starting NAV) ** (252 / n_trading_days) - 1.
 
 The start observation is selected on or immediately before the
-requested anniversary date. The elapsed period is measured in years.
+requested anniversary date. Count observed trading intervals after that start
+through the final NAV date (exclude the initial NAV and any forward-filled rows).
+This uses the 252-trading-day convention required by the evaluation rubric.
 
 A five-year NAV-based CAGR is unavailable because the supplied data
 begins in January 2022 and ends in May 2026.
@@ -163,12 +165,12 @@ def calculate_cagr(group, years):
     start_date = start["date"]
     start_nav = start["nav"]
 
-    elapsed_years = (end_date - start_date).days / 365.25
+    n_trading_days = int(group["date"].gt(start_date).sum())
 
-    if elapsed_years <= 0:
+    if n_trading_days <= 0:
         return np.nan
 
-    return (end_nav / start_nav) ** (1 / elapsed_years) - 1
+    return (end_nav / start_nav) ** (TRADING_DAYS / n_trading_days) - 1
 
 
 cagr_records = []
@@ -674,6 +676,7 @@ summary = [
         "overall_rank", "scheme_name", "fund_score"
     ]].round(2).to_string(index=False),
     "",
+    "CAGR annualisation: 252 / observed trading intervals.",
     "Five-year CAGR unavailable: insufficient historical NAV coverage.",
     "Reported five-year return retained separately from the source.",
     "Forward-filled NAV records excluded from return calculations.",

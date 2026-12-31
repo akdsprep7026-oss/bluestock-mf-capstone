@@ -1,1 +1,9 @@
+# Keep binary submission artifacts byte-for-byte intact across Windows and Git.
 *.pdf binary
+*.pbix binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.db binary
+*.sqlite binary

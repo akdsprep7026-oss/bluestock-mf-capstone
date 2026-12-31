@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import importlib.util
 
-DATA = Path("data/processed")
+DATA = Path(__file__).resolve().parents[1] / "data/processed"
 
 nav = pd.read_csv(DATA / "02_nav_history.csv")
 bench = pd.read_csv(DATA / "10_benchmark_indices.csv")

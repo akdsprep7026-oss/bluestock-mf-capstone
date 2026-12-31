@@ -1,6 +1,6 @@
 BLUESTOCK DAY 2 - DATABASE LOAD REPORT
 =======================================================
-Database: Y:\f1\Bluestock internship\Bluestock_Day1_Starter_Kit\bluestock_day1_starter\bluestock_mf.db
+Database: data/db/bluestock_mf.db
 
 dim_fund: expected=40, actual=40 [PASS]
 dim_date: expected=1608, actual=1608 [PASS]

@@ -1,10 +1,10 @@
-﻿# Bluestock Mutual Fund Analytics — Data Dictionary
+# Bluestock Mutual Fund Analytics — Data Dictionary
 
 ## 1. Project overview
 
 This document describes the 10 source CSV datasets, their columns, observed data types, business meanings, cleaning rules and corresponding SQLite tables.
 
-**Database:** `bluestock_mf.db`  
+**Database:** `data/db/bluestock_mf.db` (generated locally; excluded from Git)  
 **Database engine:** SQLite  
 **Processing language:** Python  
 **Data processing:** Pandas  

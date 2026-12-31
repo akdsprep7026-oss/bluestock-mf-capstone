@@ -14,3 +14,5 @@ nbconvert
 pymupdf
 
 jupyter_client
+reportlab>=4.0
+Pillow

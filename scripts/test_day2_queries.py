@@ -2,9 +2,10 @@
 from pathlib import Path
 import sqlite3
 
-DB = Path("bluestock_mf.db")
-QUERY_FILE = Path("sql/queries.sql")
-REPORT = Path("reports/day2_sql_query_test.txt")
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / "data/db/bluestock_mf.db"
+QUERY_FILE = ROOT / "sql/queries.sql"
+REPORT = ROOT / "reports/day2_sql_query_test.txt"
 
 if not DB.exists():
     raise FileNotFoundError("Database file not found.")
