@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Execute the ten analytical SQL queries and write row-count and preview results."""
+from pathlib import Path
 import sqlite3
 
 DB = Path("bluestock_mf.db")

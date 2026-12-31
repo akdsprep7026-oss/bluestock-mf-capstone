@@ -4,6 +4,7 @@ import argparse
 import pandas as pd
 
 def recommend(risk_appetite, project_root=None):
+    """Rank up to three exact-grade funds by historical Sharpe ratio."""
     root = Path(project_root) if project_root else Path(__file__).resolve().parents[1]
     risk = risk_appetite.strip().title()
     if risk not in {"Low", "Moderate", "High"}:

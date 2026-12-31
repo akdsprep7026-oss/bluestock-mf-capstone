@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Render the four already-exported dashboard PDF pages as high-resolution PNGs."""
+from pathlib import Path
 import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,4 +33,3 @@ with pymupdf.open(PDF) as doc:
         print(f"Resolution: {image.width} x {image.height}")
 
 print("\nAll 4 dashboard pages exported successfully.")
-print("DAY 6 DELIVERABLES GENERATED.")

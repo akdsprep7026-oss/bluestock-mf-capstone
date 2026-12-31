@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Optional diagnostic: display column types, null counts and dimensions of supplied source CSVs."""
+from pathlib import Path
 import pandas as pd
 
 for file in sorted(Path("data/raw").glob("*.csv")):

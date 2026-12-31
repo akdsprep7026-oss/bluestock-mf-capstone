@@ -12,3 +12,5 @@ nbclient
 ipykernel
 nbconvert
 pymupdf
+
+jupyter_client

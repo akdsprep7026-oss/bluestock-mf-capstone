@@ -1,4 +1,5 @@
-﻿import requests
+"""Optional network diagnostic: search candidate scheme names and codes from the external directory."""
+import requests
 import time
 
 queries = {

@@ -14,3 +14,6 @@ data/quarantine/
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
 *.pbix.lock
+
+# Generated pipeline execution log
+reports/pipeline_run.log

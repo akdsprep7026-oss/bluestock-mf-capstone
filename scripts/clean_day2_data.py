@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Validate and standardize the ten supplied CSVs, preserving source files and flagging imputed NAV observations."""
+from pathlib import Path
 import pandas as pd
 import numpy as np
 
@@ -35,7 +36,8 @@ DATE_COLUMNS = {
 }
 
 def load_source(tag):
-    matches = list(RAW.glob(f"*-{tag}_*.csv"))
+    """Load exactly one source dataset for the numeric prefix."""
+    matches = sorted(RAW.glob(f"*{FILES[tag]}"))
     if len(matches) != 1:
         raise FileNotFoundError(
             f"Expected exactly one source file for {tag}; found {len(matches)}"
@@ -43,6 +45,7 @@ def load_source(tag):
     return pd.read_csv(matches[0], low_memory=False)
 
 def clean_text_columns(df):
+    """Trim text values without replacing missing values."""
     for col in df.select_dtypes(include=["object", "string"]).columns:
         df[col] = (
             df[col].astype("string")
@@ -53,6 +56,7 @@ def clean_text_columns(df):
     return df
 
 def standardise_dates(df, columns, tag):
+    """Parse required dates and record invalid values."""
     for col in columns:
         parsed = pd.to_datetime(df[col], format="mixed", errors="coerce")
         if parsed.isna().any():
@@ -69,6 +73,7 @@ def standardise_dates(df, columns, tag):
     return df
 
 def remove_exact_duplicates(df):
+    """Remove exact duplicate records and report the count."""
     before = len(df)
     result = df.drop_duplicates().copy()
     return result, before - len(result)
@@ -196,6 +201,7 @@ for col in performance_numeric:
 flags = [[] for _ in range(len(perf))]
 
 def add_flag(mask, label):
+    """Attach a performance anomaly label to matching rows."""
     for i in np.flatnonzero(mask.to_numpy()):
         flags[i].append(label)
 

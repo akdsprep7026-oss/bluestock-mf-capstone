@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Create the performance analytics notebook; execute separately to materialize its analysis outputs."""
+from pathlib import Path
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,9 +11,11 @@ nb = nbf.v4.new_notebook()
 cells = []
 
 def md(text):
+    """Append a Markdown notebook cell."""
     cells.append(nbf.v4.new_markdown_cell(text.strip()))
 
 def code(text):
+    """Append a Python notebook cell."""
     cells.append(nbf.v4.new_code_cell(text.strip()))
 
 md("""
@@ -715,4 +718,3 @@ nb.metadata = {
 nbf.write(nb, str(NOTEBOOK))
 
 print("Notebook created:", NOTEBOOK)
-print("Total notebook cells:", len(cells))

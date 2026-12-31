@@ -1,4 +1,4 @@
-﻿"""Create and execute Bluestock Day 4/5 notebooks from Day 2/3 deliverables.
+"""Create and execute Bluestock Day 4/5 notebooks from Day 2/3 deliverables.
 Run from project root: python scripts/build_eda_risk_notebooks.py
 """
 from pathlib import Path
@@ -326,6 +326,7 @@ import argparse
 import pandas as pd
 
 def recommend(risk_appetite, project_root=None):
+    """Rank up to three exact-grade funds by historical Sharpe ratio."""
     root = Path(project_root) if project_root else Path(__file__).resolve().parents[1]
     risk = risk_appetite.strip().title()
     if risk not in {"Low", "Moderate", "High"}:
@@ -493,6 +494,7 @@ print(f"Advanced checks PASS | {len(var)} VaR/CVaR rows | {len(hhi)} equity HHIs
 ]
 
 def build(name, cells, expected_insights, report_name):
+    """Execute a notebook, collect findings, and save the notebook and report."""
     nb = nbf.v4.new_notebook()
     nb.cells = [nbf.v4.new_markdown_cell(t.strip()) if kind=="md"
                 else nbf.v4.new_code_cell(t.strip()) for kind,t in cells]
@@ -524,7 +526,6 @@ def build(name, cells, expected_insights, report_name):
     ),encoding="utf-8")
     print("\n".join(lines),flush=True)
     for i,insight in enumerate(found,1): print(f"{i}. {insight}")
-    print("Saved",dest,flush=True)
 
 build("EDA_Analysis.ipynb",EDA,10,"day4_eda_report.txt")
 build("Advanced_Analytics.ipynb",ADV,5,"day5_advanced_report.txt")

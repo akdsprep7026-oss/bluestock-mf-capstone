@@ -1,10 +1,12 @@
-﻿from pathlib import Path
+"""Validate AMFI-code coverage and profile fund master classifications; write an audit report."""
+from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 
 def find_file(suffix):
+    """Locate the source file matching the supplied suffix."""
     matches = list(RAW.glob(f"*{suffix}"))
 
     if len(matches) != 1:
@@ -23,6 +25,7 @@ funds = pd.read_csv(fund_file)
 nav = pd.read_csv(nav_file)
 
 def normalize_code(series):
+    """Normalize AMFI codes before comparing identifiers."""
     return (
         series.astype("string")
         .str.strip()
@@ -35,6 +38,7 @@ nav["amfi_code"] = normalize_code(nav["amfi_code"])
 report = []
 
 def add(text=""):
+    """Append an entry to the generated output."""
     report.append(str(text))
     print(text)
 

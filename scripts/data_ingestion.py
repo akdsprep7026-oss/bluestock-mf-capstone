@@ -32,14 +32,14 @@ DATASETS = {
 
 def locate_dataset(expected_name: str) -> Path | None:
     """Find a CSV by canonical name or by a prefixed uploaded filename."""
-    exact = RAW_DIR / expected_name
-    if exact.exists():
-        return exact
     matches = sorted(RAW_DIR.glob(f"*{expected_name}"))
+    if len(matches) > 1:
+        raise ValueError(f"Ambiguous source: {expected_name} ({len(matches)} matches)")
     return matches[0] if matches else None
 
 
 def main() -> int:
+    """Run the command-line workflow and return its exit status."""
     if not RAW_DIR.exists():
         print(f"ERROR: Folder not found: {RAW_DIR}")
         print("Create data/raw and place the 10 supplied CSV files there.")

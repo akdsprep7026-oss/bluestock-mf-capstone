@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Create the SQLite schema, load cleaned datasets using SQLAlchemy and reconcile counts and foreign keys."""
+from pathlib import Path
 import sqlite3
 import pandas as pd
 from sqlalchemy import create_engine, event
@@ -11,6 +12,7 @@ DB = ROOT / "bluestock_mf.db"
 REPORT = ROOT / "reports" / "day2_database_load_report.txt"
 
 def read_csv(name):
+    """Read one cleaned CSV from the processed directory."""
     path = DATA / name
     if not path.exists():
         raise FileNotFoundError(f"Missing cleaned dataset: {path}")
@@ -74,6 +76,7 @@ dim_date["is_weekend"] = (
 date_map = dict(zip(dim_date["calendar_date"], dim_date["date_id"]))
 
 def require_mapping(series, mapping, label):
+    """Verify that each source key maps to a dimension identifier."""
     result = series.map(mapping)
     if result.isna().any():
         missing = series[result.isna()].drop_duplicates().head(10).tolist()
@@ -213,6 +216,7 @@ engine = create_engine(url)
 
 @event.listens_for(engine, "connect")
 def enable_foreign_keys(dbapi_connection, connection_record):
+    """Enable SQLite foreign-key enforcement on each SQLAlchemy connection."""
     cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
     cursor.close()

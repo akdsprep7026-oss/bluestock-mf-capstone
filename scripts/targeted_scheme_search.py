@@ -1,4 +1,5 @@
-﻿import requests
+"""Optional network diagnostic: identify candidate scheme codes for the selected funds."""
+import requests
 import time
 
 searches = {

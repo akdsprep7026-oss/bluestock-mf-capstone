@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Generate a Power BI TMDL semantic model with measures, typed imports and relationships. Use only when intentionally rebuilding the model."""
+from pathlib import Path
 import pandas as pd
 import uuid
 
@@ -16,9 +17,11 @@ lines = [
 ]
 
 def add(level, text):
+    """Append an entry to the generated output."""
     lines.append("\t" * level + text)
 
 def uid():
+    """Return a unique identifier."""
     return str(uuid.uuid4())
 
 measures = {

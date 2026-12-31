@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Prepare Power BI import tables, indexed NAV/benchmark series, calendar and calculated scorecard fields."""
+from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -7,19 +8,23 @@ OUT = ROOT / "dashboard" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
 
 def read(name):
+    """Load a named processed CSV."""
     return pd.read_csv(SRC / name)
 
 def save(name, df):
+    """Write a dashboard-ready CSV and display the row count."""
     df.to_csv(OUT / f"{name}.csv", index=False)
     print(f"[OK] {name}: {len(df):,} rows")
 
 def date_col(df, col):
+    """Standardize a daily date column as ISO text."""
     df[col] = pd.to_datetime(
         df[col], errors="raise"
     ).dt.strftime("%Y-%m-%d")
     return df
 
 def month_date(df):
+    """Create a month-end date key for a monthly dataset."""
     df["date"] = (
         pd.to_datetime(df["month"] + "-01")
         .dt.to_period("M")

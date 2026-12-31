@@ -1,4 +1,5 @@
-﻿import requests
+"""Optional external API diagnostic for the ICICI-labelled source code; inspect invalid NAVs."""
+import requests
 import pandas as pd
 
 url = "https://api.mfapi.in/mf/120503"

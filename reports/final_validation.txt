@@ -1,0 +1,68 @@
+[PASS] SQLite integrity
+[PASS] SQLite foreign keys
+[PASS] Calendar dimension: 1,608 dates
+[PASS] Source located: 01_fund_master.csv
+[PASS] dim_fund: source 40; cleaned and DB 40
+[PASS] Source located: 02_nav_history.csv
+[PASS] fact_nav: source 46,000; cleaned and DB 64,320
+[PASS] Source located: 03_aum_by_fund_house.csv
+[PASS] fact_aum: source 90; cleaned and DB 90
+[PASS] Source located: 04_monthly_sip_inflows.csv
+[PASS] aux_monthly_sip_inflows: source 48; cleaned and DB 48
+[PASS] Source located: 05_category_inflows.csv
+[PASS] aux_category_inflows: source 144; cleaned and DB 144
+[PASS] Source located: 06_industry_folio_count.csv
+[PASS] aux_industry_folio_count: source 21; cleaned and DB 21
+[PASS] Source located: 07_scheme_performance.csv
+[PASS] fact_performance: source 40; cleaned and DB 40
+[PASS] Source located: 08_investor_transactions.csv
+[PASS] fact_transactions: source 32,778; cleaned and DB 32,778
+[PASS] Source located: 09_portfolio_holdings.csv
+[PASS] aux_portfolio_holdings: source 322; cleaned and DB 322
+[PASS] Source located: 10_benchmark_indices.csv
+[PASS] aux_benchmark_indices: source 8,050; cleaned and DB 8,050
+[PASS] Ten complete analytical queries
+[PASS] SQL query 1: 5 rows
+[PASS] SQL query 2: 2,120 rows
+[PASS] SQL query 3: 48 rows
+[PASS] SQL query 4: 12 rows
+[PASS] SQL query 5: 14 rows
+[PASS] SQL query 6: 5 rows
+[PASS] SQL query 7: 3 rows
+[PASS] SQL query 8: 17 rows
+[PASS] SQL query 9: 10 rows
+[PASS] SQL query 10: 10 rows
+[PASS] NAV validity and imputation count
+[PASS] 45,960 valid daily returns for 40 schemes
+[PASS] Scorecard and CAGR coverage
+[PASS] alpha_beta.csv: 40 rows
+[PASS] var_cvar_report.csv: 40 rows
+[PASS] sector_hhi_report.csv: 34 rows
+[PASS] sip_continuity_report.csv: 1362 rows
+[PASS] Performance_Analytics: saved executed cells, no error outputs
+[PASS] EDA_Analysis: saved executed cells, no error outputs
+[PASS] Advanced_Analytics: saved executed cells, no error outputs
+[PASS] At least 15 EDA charts
+[PASS] Benchmark and rolling Sharpe charts
+[PASS] 11 dashboard import CSVs
+[PASS] dashboard/Dashboard.pdf: 4 pages
+[PASS] reports/Final_Report.pdf: 18 pages
+[PASS] Four dashboard PNGs
+[PASS] PBIX package integrity (not live rendering)
+[PASS] PPTX package: 12 slides
+[PASS] All Python modules parse successfully
+[PASS] README and data dictionary present
+
+RELEASE CHECKS PASSED. Power BI live interactions and fresh end-to-end execution are separate checks.
+
+ADDITIONAL ISOLATED REPRODUCTION TESTS
+[PASS] Ingestion and fund master validation
+[PASS] Data cleaning and ten SQL queries against the saved database
+[PASS] Dashboard import CSV preparation and PDF-to-PNG export
+[PASS] Stored Performance, EDA and Advanced notebook code cells in static mode
+[PASS] All 18 processed CSVs matched the uploaded snapshot (numeric tolerance 1e-6)
+[PASS] 18 report pages rendered; 12 presentation slides rendered and visually reviewed
+[PASS] Presentation package and layout validator (0 findings)
+NOT RUN: Fresh SQLAlchemy load, full Jupyter kernel/Plotly execution in this environment
+MANUAL: Windows Power BI Desktop refresh, slicers, drill-through, tooltips and secondary axis
+PENDING: Local final Git commit, push, v1.0 tag; optional cloud deployment not performed

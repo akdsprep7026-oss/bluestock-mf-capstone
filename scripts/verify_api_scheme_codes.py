@@ -1,4 +1,5 @@
-﻿import requests
+"""Optional external API identity and scheme-code audit; no output is merged into supplied data."""
+import requests
 import pandas as pd
 import time
 

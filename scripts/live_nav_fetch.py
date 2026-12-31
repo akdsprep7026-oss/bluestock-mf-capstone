@@ -1,7 +1,8 @@
 """Download historical mutual-fund NAV data from the mfapi.in public API.
 
 Run: python scripts/live_nav_fetch.py
-Output: data/raw/live_nav_<AMFI_CODE>.csv for each requested scheme.
+Output: data/quarantine/live_nav_<AMFI_CODE>.csv for each validated candidate.
+These files remain unverified against the fund master; never merge automatically.
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import requests
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR = PROJECT_ROOT / "data" / "raw"
+QUARANTINE_DIR = PROJECT_ROOT / "data" / "quarantine"
 
 # HDFC Top 100 plus the five schemes named in the Bluestock capstone brief.
 SCHEMES = {
@@ -25,6 +26,7 @@ SCHEMES = {
 
 
 def fetch_scheme_nav(amfi_code: int) -> pd.DataFrame:
+    """Fetch, parse and validate candidate NAVs; retain the API-returned scheme identity."""
     url = f"https://api.mfapi.in/mf/{amfi_code}"
     response = requests.get(
         url,
@@ -55,18 +57,20 @@ def fetch_scheme_nav(amfi_code: int) -> pd.DataFrame:
         raise ValueError("No valid NAV records remained after parsing dates and values")
     if (df["nav"] <= 0).any():
         raise ValueError("Found NAV values <= 0; inspect the API response before using the data")
+    df["api_scheme_name"] = payload.get("meta", {}).get("scheme_name", "")
     return df
 
 
 def main() -> int:
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    """Run the command-line workflow and return its exit status."""
+    QUARANTINE_DIR.mkdir(parents=True, exist_ok=True)
     failures = []
     for code, name in SCHEMES.items():
         try:
             df = fetch_scheme_nav(code)
-            output = RAW_DIR / f"live_nav_{code}.csv"
+            output = QUARANTINE_DIR / f"live_nav_{code}.csv"
             df.to_csv(output, index=False, date_format="%Y-%m-%d")
-            print(f"[OK] {name} ({code}): saved {len(df):,} rows -> {output}")
+            print(f"[QUARANTINED] {name} ({code}): saved {len(df):,} rows -> {output}")
         except (requests.RequestException, ValueError, KeyError) as exc:
             failures.append((code, name, str(exc)))
             print(f"[FAILED] {name} ({code}): {exc}")
@@ -74,7 +78,7 @@ def main() -> int:
     if failures:
         print("\nSome API downloads failed. Retry later and keep the error details for your mentor.")
         return 1
-    print("\nAll six requested schemes were downloaded successfully.")
+    print("\nAll six candidate downloads are quarantined; fund identity must still be verified.")
     return 0
 
 

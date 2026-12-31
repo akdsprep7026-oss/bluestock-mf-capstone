@@ -1,4 +1,5 @@
-﻿import requests
+"""Optional network diagnostic: search the external scheme directory; do not use unverified codes in the analytical pipeline."""
+import requests
 import time
 
 url = "https://api.mfapi.in/mf"

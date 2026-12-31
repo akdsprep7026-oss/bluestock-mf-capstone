@@ -1,4 +1,5 @@
-﻿import json
+"""Generate a draft PBIR report layout. Back up existing pages first; do not rerun over a manually finalized dashboard."""
+import json
 import uuid
 import shutil
 import tempfile
@@ -11,9 +12,11 @@ REPORT = DASH / "mf_dashboard.Report"
 PAGES = REPORT / "definition" / "pages"
 
 def uid():
+    """Return a unique identifier."""
     return uuid.uuid4().hex[:20]
 
 def write(path, data):
+    """Serialize the PBIR JSON definition to disk."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(data, indent=2, ensure_ascii=False),
@@ -21,6 +24,7 @@ def write(path, data):
     )
 
 def lit(value):
+    """Encode a constant as a Power BI expression literal."""
     if isinstance(value, bool):
         value = str(value).lower()
     elif isinstance(value, str):
@@ -30,9 +34,11 @@ def lit(value):
     return {"expr": {"Literal": {"Value": str(value)}}}
 
 def color(value):
+    """Encode a color as a Power BI expression."""
     return {"solid": {"color": lit(value)}}
 
 def field(table, column, measure=False):
+    """Build a semantic model field reference."""
     return {
         "Measure" if measure else "Column": {
             "Expression": {"SourceRef": {"Entity": table}},
@@ -41,6 +47,7 @@ def field(table, column, measure=False):
     }
 
 def projection(table, column, measure=False, label=None):
+    """Build a visual field projection."""
     return {
         "field": field(table, column, measure),
         "queryRef": f"{table}.{column}",
@@ -49,12 +56,15 @@ def projection(table, column, measure=False, label=None):
     }
 
 def C(table, column, label=None):
+    """Create a column projection."""
     return projection(table, column, False, label)
 
 def M(table, measure, label=None):
+    """Create a measure projection."""
     return projection(table, measure, True, label)
 
 def A(table, column, label):
+    """Create an aggregation projection."""
     return {
         "field": {
             "Aggregation": {
@@ -91,6 +101,7 @@ page_ids = []
 visual_count = 0
 
 def make_page(title, drillthrough=False):
+    """Create a page definition, optionally with drill-through."""
     pid = uid()
 
     page = {
@@ -139,6 +150,7 @@ def make_page(title, drillthrough=False):
 def visual(pid, kind, title, x, y, w, h,
            roles=None, objects=None, sort=None, filters=None):
 
+    """Create a visual definition at the specified canvas position."""
     global visual_count
     vid = uid()
     visual_count += 1
@@ -202,6 +214,7 @@ def visual(pid, kind, title, x, y, w, h,
     return vid
 
 def text(pid, value, x, y, w, h, size=12):
+    """Add a text box visual."""
     visual(
         pid, "textbox", "", x, y, w, h,
         objects={
@@ -221,19 +234,23 @@ def text(pid, value, x, y, w, h, size=12):
     )
 
 def header(pid, title):
+    """Add the dashboard page header."""
     text(pid, "BLUESTOCK FINTECH  |  " + title,
          16, 12, 1248, 52, 22)
 
 def card(pid, title, measure, x, y, w=300):
+    """Add a KPI card bound to a measure."""
     visual(pid, "card", title, x, y, w, 115,
            {"Values": [measure]})
 
 def slicer(pid, title, col, x, y, w=300):
+    """Add a slicer bound to a model column."""
     visual(pid, "slicer", title, x, y, w, 95,
            {"Values": [col]})
 
 def chart(pid, kind, title, x, y, w, h,
           category, measures, sort=None):
+    """Create a chart with the supplied projections and formatting."""
     visual(
         pid, kind, title, x, y, w, h,
         {"Category": [category], "Y": measures},
@@ -382,6 +399,7 @@ low = min(0, float(category.net_inflow_crore.min()))
 high = max(1, float(category.net_inflow_crore.max()))
 
 def stop(hexcolor, number):
+    """Define a conditional formatting gradient stop."""
     return {
         "color": {"Literal": {"Value": "'" + hexcolor + "'"}},
         "value": {"Literal": {"Value": str(number) + "D"}}

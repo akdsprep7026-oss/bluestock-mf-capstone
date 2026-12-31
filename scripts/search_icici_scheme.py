@@ -1,4 +1,5 @@
-﻿import requests
+"""Optional network diagnostic: search for ICICI scheme names and candidate codes."""
+import requests
 
 queries = [
     "ICICI Prudential Bluechip",

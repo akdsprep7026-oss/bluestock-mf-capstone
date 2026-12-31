@@ -1,13 +1,17 @@
-﻿from pathlib import Path
+"""Optional data-quality audit of dates, duplicates, transaction enums, NAV gaps and performance values."""
+from pathlib import Path
 import pandas as pd
 
 def load_file(tag):
-    matches = list(Path("data/raw").glob(f"*-{tag}_*.csv"))
+    """Read the uniquely identified source CSV by dataset prefix."""
+    root = Path("data/raw")
+    matches = sorted({*root.glob(f"{tag}_*.csv"), *root.glob(f"*-{tag}_*.csv")})
     if len(matches) != 1:
         raise FileNotFoundError(f"Expected one file for {tag}, found {len(matches)}")
     return pd.read_csv(matches[0], low_memory=False)
 
 def check_dates(df, column, label):
+    """Report parsed date coverage and invalid records."""
     parsed = pd.to_datetime(df[column], format="mixed", errors="coerce")
     invalid = parsed.isna().sum()
     print(f"\n{label} date range: {parsed.min()} to {parsed.max()}")

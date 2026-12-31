@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Optional diagnostic: profile observed daily returns, benchmark coverage and package availability."""
+from pathlib import Path
 import pandas as pd
 import importlib.util
 
